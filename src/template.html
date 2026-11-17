@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#070b0d">
+<title>DAY ZERO — LAST SHELTER | OFFLINE v1.1</title>
+<style>/*__CSS__*/</style></head>
+<body><div id="app">
+<header class="top"><div class="identity"><span class="eyebrow">OFFLINE SURVIVAL / BUILD 1.1 · UNIFIED ENGINE</span><div class="logo">DAY <b>ZERO</b> <span class="logo-sub">: LAST SHELTER</span></div><div class="tagline" id="tagline">THE LAST DAYS OF BUKRYEONG · 북령 광역권</div></div>
+<div class="topright"><button class="smallbtn" data-ui="save">💾 저장</button><button class="smallbtn" data-ui="load">↺ 불러오기</button><button class="smallbtn" data-ui="backup">⬇ JSON 백업</button><button class="smallbtn danger-outline" data-ui="newgame">＋ 새 게임</button></div></header>
+<div class="hud" id="hud">
+ <div class="hudbox"><div class="kicker">DAY / TIME</div><div class="value main" id="hudDay">DAY 000</div><div class="subvalue" id="hudDate"></div></div>
+ <div class="hudbox"><div class="kicker">WEATHER</div><div class="value" id="hudWeather"></div><div class="subvalue" id="hudTemp"></div></div>
+ <div class="hudbox"><div class="kicker">CURRENT POSITION</div><div class="value" id="hudLoc"></div><div class="subvalue" id="hudLoc2"></div></div>
+ <div class="hudbox"><div class="kicker">CRISIS STAGE</div><div class="value" id="hudStage"></div><div class="subvalue" id="hudStage2"></div></div>
+ <div class="hudbox"><div class="kicker">INFRASTRUCTURE (현재 도시)</div><div class="value" id="hudInfra"></div><div class="subvalue" id="hudComm"></div></div>
+</div>
+<div class="v7-status-strip" id="statusStrip"></div>
+<div class="mainlayout"><main class="scene"><div class="art" id="art"><img id="locPhoto" alt="현재 장소" decoding="async"><div class="art-caption" id="artCaption"></div><div class="art-meta" id="artMeta"></div></div>
+<section class="narrative"><div id="resultCard"></div><div class="v8-speech" id="mono"></div><div class="incident" id="incident"></div><div class="storytitle" id="storytitle"></div><div class="storybody" id="storybody"></div><div class="choices v8-main-choices" id="choices"></div><div class="v06quick" id="quick"></div></section></main>
+<aside class="right"><div class="widget"><h3>생존자 상태 <span>CHARACTER</span></h3><div id="stats"></div><div class="bodyline" id="healthNote"></div></div>
+<div class="widget"><h3>목표 <span>OBJECTIVES</span></h3><div id="goalsW" class="goalsw"></div></div>
+<div class="widget"><h3>자원 <span>RESOURCES</span></h3><div class="resgrid" id="resources"></div><div class="mini-note" id="worldNote"></div></div>
+<div class="widget"><h3>최근 기록 <span>EVENT FEED</span></h3><div id="recent" class="recent"></div></div></aside></div>
+<footer class="footer"><nav class="dock" id="dock">
+ <button data-open="map">🗺 지도</button><button data-open="inventory">🎒 인벤토리</button><button data-open="body">🩺 신체</button><button data-open="base">⌂ 거점</button><button data-open="craft">⚒ 설치·제작</button><button data-open="comm">📡 통신<b class="badge" id="newsBadge"></b></button><button data-open="people">👥 인물</button><button data-open="notebook">📓 정보수첩</button><button data-open="goals">🎯 목표</button><button data-open="journal">▤ 일지</button><button data-open="help">⚙ 설정</button>
+</nav><span class="tiny">SINGLE-FILE · OFFLINE · LOCAL SAVE</span></footer></div>
+<div id="overlay" class="overlay"><div class="modal" role="dialog" aria-modal="true"><div class="modhead"><div><small id="modkicker"></small><h2 id="modtitle"></h2></div><div class="modbtns"><button class="close" id="modBack">← 뒤로</button><button class="close" id="closeMod">닫기 ×</button></div></div><div class="modbody" id="modbody"></div></div></div>
+<div id="toasts"></div><div id="errbar"></div><input type="file" id="saveFile" accept=".json,application/json" hidden>
+<script>/*__SCRIPT__*/</script></body></html>

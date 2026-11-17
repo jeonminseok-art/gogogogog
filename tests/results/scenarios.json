@@ -1,0 +1,898 @@
+[
+ {
+  "id": "A",
+  "title": "일상생활: 자택 시작 → 독백 → 출근 → 동료 대화 → 근무 → 급여 → 퇴근 → 귀가",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "DAY 0 08:00 자택에서 시작"
+   },
+   {
+    "ok": true,
+    "msg": "첫 독백 표시: \"월요일 아침이다. 출근 준비를 하자.\""
+   },
+   {
+    "ok": true,
+    "msg": "출근(직장 이동) 성공"
+   },
+   {
+    "ok": true,
+    "msg": "이동 시간 경과(16분)·연료 소모(0.48L)"
+   },
+   {
+    "ok": true,
+    "msg": "08:16 — 동료들은 아직 출근 전 (NPC 일정 08:50)"
+   },
+   {
+    "ok": true,
+    "msg": "근무 시간 동료 3명이 사무실에 있음: yun,tae,soo"
+   },
+   {
+    "ok": true,
+    "msg": "박지연과 대화 → 정보 수첩 기록 1건"
+   },
+   {
+    "ok": true,
+    "msg": "같은 단계의 같은 주제는 반복 불가: \"이 단계의 이야기는 이미 들었다. 상황이 바뀌면 새로운 이야기가 나온다.\""
+   },
+   {
+    "ok": true,
+    "msg": "대화만으로 신뢰가 크게 오르지 않음 (변화 1)"
+   },
+   {
+    "ok": true,
+    "msg": "근무 완료 후 급여 지급: 124200원"
+   },
+   {
+    "ok": true,
+    "msg": "근무가 실제 시간을 소모 (현재 DAY 0 18:00)"
+   },
+   {
+    "ok": true,
+    "msg": "같은 날 급여 중복 지급 차단: \"오늘 근무는 이미 끝냈다. 급여는 하루에 한 번만 정산된다.\""
+   },
+   {
+    "ok": true,
+    "msg": "퇴근·귀가"
+   },
+   {
+    "ok": true,
+    "msg": "퇴근 후 NPC 귀가 (김태훈 위치: TAE_HOME)"
+   },
+   {
+    "ok": true,
+    "msg": "독백 다양성: 12회 중 서로 다른 독백 11종"
+   }
+  ],
+  "ok": true,
+  "notes": [],
+  "ms": 89
+ },
+ {
+  "id": "B",
+  "title": "감염 발생 시점 무작위성 · 근무 중 중단 · 사전 재난 이벤트 차단",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "60개 시드 모두 DAY 0~10: {\"0\":4,\"1\":3,\"2\":8,\"3\":4,\"4\":5,\"5\":7,\"6\":5,\"7\":7,\"8\":6,\"9\":5,\"10\":6}"
+   },
+   {
+    "ok": true,
+    "msg": "날짜가 고르게 분포 (11개 날짜)"
+   },
+   {
+    "ok": true,
+    "msg": "DAY 1 출근 완료, 아직 사태 전 (DAY 1 07:23, 발생 예정 DAY 1 14:37)"
+   },
+   {
+    "ok": true,
+    "msg": "근무 중 사태 발생으로 근무 중단 (interrupted=outbreak)"
+   },
+   {
+    "ok": true,
+    "msg": "정확히 발생 시각에 멈춤 (DAY 1 14:37 = DAY 1 14:37)"
+   },
+   {
+    "ok": true,
+    "msg": "중단된 근무는 급여 미정산"
+   },
+   {
+    "ok": true,
+    "msg": "직장 기준 긴급 상황 생성 (ctx=work)"
+   },
+   {
+    "ok": true,
+    "msg": "함께 있던 동료가 기록됨: yun,tae,soo"
+   },
+   {
+    "ok": true,
+    "msg": "직장 상황 전용 선택지(동료와 비상계단 대피) 제공"
+   },
+   {
+    "ok": true,
+    "msg": "발생 도시 감염 시작"
+   },
+   {
+    "ok": true,
+    "msg": "사태 이전 40회 행동 동안 침입·야간 습격·감염자 조우 0건 (야간 0, 조우 0, 감염자 0)"
+   },
+   {
+    "ok": true,
+    "msg": "저장·불러오기 후 감염 발생 시각 불변"
+   }
+  ],
+  "ok": true,
+  "notes": [],
+  "ms": 651
+ },
+ {
+  "id": "C",
+  "title": "북령시 → 하천시 이동 · 연료·시간 · 하천시 건물 · 북령 건물 접근 차단 · 귀환",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "국도 5호선 차량 출발 가능"
+   },
+   {
+    "ok": true,
+    "msg": "출발 → 이동 상태 진입"
+   },
+   {
+    "ok": true,
+    "msg": "하천시 도착 (arrived, 사건: 없음)"
+   },
+   {
+    "ok": true,
+    "msg": "현재 도시 = 하천시 (HACHEON/HC_TERMINAL)"
+   },
+   {
+    "ok": true,
+    "msg": "이동 시간 경과 65분"
+   },
+   {
+    "ok": true,
+    "msg": "연료 소모 2.9L"
+   },
+   {
+    "ok": true,
+    "msg": "하천시 메인 선택지 표시"
+   },
+   {
+    "ok": true,
+    "msg": "하천시 건물 목록: HC_TERMINAL,HC_LOGI,HC_APT,HC_MALL,HC_HOSP"
+   },
+   {
+    "ok": true,
+    "msg": "북령 종합병원 즉시 접근 차단: \"다른 도시의 건물이다. 먼저 [도시] 탭에서 북령시(으)로 이동해야 한다.\""
+   },
+   {
+    "ok": true,
+    "msg": "하천시 내부 이동 가능 (스타몰)"
+   },
+   {
+    "ok": true,
+    "msg": "하천시 → 북령시 출발 (차량 위치 HC_MALL)"
+   },
+   {
+    "ok": true,
+    "msg": "북령시 귀환 (STATION)"
+   }
+  ],
+  "ok": true,
+  "notes": [],
+  "ms": 39
+ },
+ {
+  "id": "D",
+  "title": "도로 차단 → 통행 제한 → 우회로 갈아타기 → 이동 중 저장/불러오기",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "차단 지점에서 정지 (국도 5호선 (주요 간선도로) 22km 지점 — 테스트 — 다중 추돌로 전 차로 차단)"
+   },
+   {
+    "ok": true,
+    "msg": "정지 위치 22km (22.0)"
+   },
+   {
+    "ok": true,
+    "msg": "현장 관측으로 지도 정보 갱신 (도로 차단, 신뢰 100)"
+   },
+   {
+    "ok": true,
+    "msg": "차단 구간은 그대로 통과 불가"
+   },
+   {
+    "ok": true,
+    "msg": "불러온 뒤 동일 경로·위치·사건 유지 (22.0km)"
+   },
+   {
+    "ok": true,
+    "msg": "차량도 경로 위에 유지"
+   },
+   {
+    "ok": true,
+    "msg": "알려진 우회로 제시: R2"
+   },
+   {
+    "ok": true,
+    "msg": "강변 지방도로 갈아탐 (현재 R2 29km)"
+   },
+   {
+    "ok": true,
+    "msg": "우회로로 하천시 도착 (HC_LOGI)"
+   },
+   {
+    "ok": true,
+    "msg": "숨겨진 경로(R5)는 정보 없이는 지도에 없음"
+   },
+   {
+    "ok": true,
+    "msg": "모르는 경로로 출발 불가: \"현재 도시에서 출발하는 경로가 아니다.\""
+   },
+   {
+    "ok": true,
+    "msg": "하천시 7단계 → 국도 5호선 실제 상태 통제 (closed)"
+   },
+   {
+    "ok": true,
+    "msg": "통제선에서 정지 (closed)"
+   },
+   {
+    "ok": true,
+    "msg": "통행증 없으면 통과 불가"
+   },
+   {
+    "ok": true,
+    "msg": "통행증 제시 후 통과"
+   }
+  ],
+  "ok": true,
+  "notes": [],
+  "ms": 83
+ },
+ {
+  "id": "E",
+  "title": "뉴스로 도로 통제 습득 → 지도 마지막 확인 갱신 → 시간 경과 시 오래된 정보 표시 · 통신 장애",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "실제 통제 전 알려진 상태: 통행 가능 (평소 경험)"
+   },
+   {
+    "ok": true,
+    "msg": "실제 세계: 국도 5호선 통제됨"
+   },
+   {
+    "ok": true,
+    "msg": "읽기 전에는 플레이어 지식이 바뀌지 않음 (실제/지식 분리)"
+   },
+   {
+    "ok": true,
+    "msg": "도로 통제를 다룬 기사 생성: \"[교통 통제] 국도 5호선 (주요 간선도로) 민간 통행 금지\" [sms]"
+   },
+   {
+    "ok": true,
+    "msg": "기사 본문 여러 문단 (3문단)"
+   },
+   {
+    "ok": true,
+    "msg": "기사 읽기 성공"
+   },
+   {
+    "ok": true,
+    "msg": "지도 정보 갱신: 통제 (통행 금지) · 재난문자 · 재난문자 · 신뢰 93"
+   },
+   {
+    "ok": true,
+    "msg": "방금 받은 정보는 최신"
+   },
+   {
+    "ok": true,
+    "msg": "8시간 후 \"오래된 정보\" 표시 (8시간 전)"
+   },
+   {
+    "ok": true,
+    "msg": "지역 인터넷 두절 시 새 인터넷 기사 수신 불가"
+   },
+   {
+    "ok": true,
+    "msg": "이동통신 두절 시 재난문자 미수신"
+   },
+   {
+    "ok": true,
+    "msg": "라디오는 장비와 배터리가 있으면 수신 가능"
+   },
+   {
+    "ok": true,
+    "msg": "위성 단말·전원 확보 시 위성망 사용 가능"
+   },
+   {
+    "ok": true,
+    "msg": "위성 연결로도 끊긴 국내 지역 커뮤니티는 살아나지 않음"
+   },
+   {
+    "ok": true,
+    "msg": "위성으로 해외 보도 수신: \"[해외 보도] 한국 강원 북부 상황 — 북령시 심각, 하천시 확산 중, 백산군 확산 중, 도운산 권역 확산 중\""
+   }
+  ],
+  "ok": true,
+  "notes": [
+   "신호: {\"city\":\"BUKRYEONG\",\"tv\":true,\"web\":true,\"sms\":true,\"phone\":true,\"radio\":true,\"sat\":false,\"stations\":{\"KBS\":true,\"BRFM\":true,\"SURV\":false}}"
+  ],
+  "ms": 42
+ },
+ {
+  "id": "F",
+  "title": "NPC 기억: 김태훈 부탁 수락/거절 → 신뢰·기억 저장 → 사태 후 후속 연락 차이",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "DAY 1 오후 김태훈의 부탁 사건 발생"
+   },
+   {
+    "ok": true,
+    "msg": "수락 + 퇴근 후 연장 근무 → \"covered_shift\" 기억 저장"
+   },
+   {
+    "ok": true,
+    "msg": "거절 → \"declined_shift\" 기억 저장"
+   },
+   {
+    "ok": true,
+    "msg": "신뢰 차이: 수락 30 / 거절 12"
+   },
+   {
+    "ok": true,
+    "msg": "약속한 날 김태훈은 일찍 퇴근 (16시)"
+   },
+   {
+    "ok": true,
+    "msg": "저장·불러오기 후 기억 유지"
+   },
+   {
+    "ok": true,
+    "msg": "사태 후: 도움 받은 김태훈만 우회로 문자 발송 (수락 true / 거절 false)"
+   },
+   {
+    "ok": true,
+    "msg": "그 결과 산업단지 뒷길(R5)이 수락한 플레이에서만 지도에 표시"
+   }
+  ],
+  "ok": true,
+  "notes": [
+   "수락 플레이 김태훈 상태: 가족과 함께 연립주택에 머무는 중 / 위치 TAE_HOME"
+  ],
+  "ms": 152
+ },
+ {
+  "id": "G",
+  "title": "거점: 사태 전 불가 → 조사 없이 불가 → 8단계 완료 후 확보 → 시설 자원 소비",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "사태 전 거점화 불가: \"거점화는 감염 사태가 시작된 뒤에만 가능하다. 평시에는 집과 직장에서 생활한다.\""
+   },
+   {
+    "ok": true,
+    "msg": "사태 발생 (DAY 10 12:04)"
+   },
+   {
+    "ok": true,
+    "msg": "조사 없이 확보 불가: \"먼저 [현장 조사] 단계를 완료해야 한다.\""
+   },
+   {
+    "ok": true,
+    "msg": "정리·청소 전에는 확보 불가: \"먼저 [정리·청소] 단계를 완료해야 한다.\""
+   },
+   {
+    "ok": true,
+    "msg": "8단계 완료 후 거점 확보 (ok)"
+   },
+   {
+    "ok": true,
+    "msg": "1~7단계 모두 완료 상태였음"
+   },
+   {
+    "ok": true,
+    "msg": "부분 확보: 다른 구역은 미확보 (4개)"
+   },
+   {
+    "ok": true,
+    "msg": "거점 발전기 설치"
+   },
+   {
+    "ok": true,
+    "msg": "플레이어가 다른 곳에 있어도 거점 발전기 연료 소모 (5.00 → 3.91L)"
+   },
+   {
+    "ok": true,
+    "msg": "건물 전원 판정이 발전기 상태와 일치 (도시 전력)"
+   },
+   {
+    "ok": true,
+    "msg": "정전된 마트: 전원 없음 → CCTV 작동 불가 판정"
+   }
+  ],
+  "ok": true,
+  "notes": [
+   "단계: 현장 조사✓ 구조 확인✓ 내부 위험 점검✓ 최초 구역 탐험✓ 위험 요소 제거✓ 정리·청소✓ 점유 상태 확인✓ 확보○"
+  ],
+  "ms": 99
+ },
+ {
+  "id": "H",
+  "title": "장기 플레이: 전략 봇 8시드 Day 32 + 무작위 봇 8시드 — 오류·불변식·반복·저장 무결성",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "seed 101 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 101 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 101 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 101 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 101 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 101 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "seed 202 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 202 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 202 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 202 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 202 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 202 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "seed 303 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 303 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 303 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 303 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 303 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 303 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "seed 404 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 404 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 404 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 404 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 404 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 404 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "seed 505 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 505 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 505 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 505 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 505 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 505 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "seed 606 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 606 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 606 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 606 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 606 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 606 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "seed 707 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 707 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 707 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 707 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 707 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 707 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "seed 808 실행 오류 0"
+   },
+   {
+    "ok": true,
+    "msg": "seed 808 불변식 위반 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 808 1회성 사건 재발생 없음 "
+   },
+   {
+    "ok": true,
+    "msg": "seed 808 동일 기사 재발행 없음 (키 0, 본문 0)"
+   },
+   {
+    "ok": true,
+    "msg": "seed 808 기록 시간 순서 정상"
+   },
+   {
+    "ok": true,
+    "msg": "seed 808 저장 왕복 무결성"
+   },
+   {
+    "ok": true,
+    "msg": "적어도 한 시드는 Day 32까지 생존 (봇 기준)"
+   },
+   {
+    "ok": true,
+    "msg": "시드마다 도시별 결과가 다름 (8가지)"
+   },
+   {
+    "ok": true,
+    "msg": "무작위 봇 8시드: 오류 0 · 불변식 위반 0 "
+   }
+  ],
+  "ok": true,
+  "notes": [
+   "전략 봇 Day 32 생존 1/8: 101:D32 202:✝D8출혈 303:✝D24부상 404:✝D25출혈 505:✝D30출혈 606:✝D23출혈 707:✝D24출혈 808:✝D25출혈",
+   "도시 결과 예: {\"BUKRYEONG\":\"통제 실패\",\"HACHEON\":\"장기 봉쇄\",\"BAEKSAN\":\"광역 교통 제한\",\"DOUNSAN\":\"감염 의심 지역 격리\"} / {\"BUKRYEONG\":\"통제 실패\",\"HACHEON\":\"광역 교통 제한\",\"BAEKSAN\":\"의료시설 지원\",\"DOUNSAN\":\"의료시설 지원\"} / {\"BUKRYEONG\":\"장기 봉쇄\",\"HACHEON\":\"통제 유지\",\"BAEKSAN\":\"통제 유지\",\"DOUNSAN\":\"광역 교통 제한\"} / {\"BUKRYEONG\":\"장기 봉쇄\",\"HACHEON\":\"장기 봉쇄\",\"BAEKSAN\":\"통제 유지\",\"DOUNSAN\":\"회복\"}",
+   "무작위 봇 최장 도달 DAY 20"
+  ],
+  "data": [
+   {
+    "seed": 101,
+    "day": 32,
+    "alive": true,
+    "cause": "",
+    "steps": 470,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 411,
+    "stages": {
+     "BUKRYEONG": "통제 실패",
+     "HACHEON": "장기 봉쇄",
+     "BAEKSAN": "광역 교통 제한",
+     "DOUNSAN": "감염 의심 지역 격리"
+    }
+   },
+   {
+    "seed": 202,
+    "day": 8,
+    "alive": false,
+    "cause": "출혈",
+    "steps": 125,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 159,
+    "stages": {
+     "BUKRYEONG": "통제 실패",
+     "HACHEON": "광역 교통 제한",
+     "BAEKSAN": "의료시설 지원",
+     "DOUNSAN": "의료시설 지원"
+    }
+   },
+   {
+    "seed": 303,
+    "day": 24,
+    "alive": false,
+    "cause": "부상",
+    "steps": 448,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 317,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "통제 유지",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "광역 교통 제한"
+    }
+   },
+   {
+    "seed": 404,
+    "day": 25,
+    "alive": false,
+    "cause": "출혈",
+    "steps": 383,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 494,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "장기 봉쇄",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "회복"
+    }
+   },
+   {
+    "seed": 505,
+    "day": 30,
+    "alive": false,
+    "cause": "출혈",
+    "steps": 483,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 415,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "장기 봉쇄",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "경찰 통제 확대"
+    }
+   },
+   {
+    "seed": 606,
+    "day": 23,
+    "alive": false,
+    "cause": "출혈",
+    "steps": 375,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 311,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "통제 유지",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "장기 봉쇄"
+    }
+   },
+   {
+    "seed": 707,
+    "day": 24,
+    "alive": false,
+    "cause": "출혈",
+    "steps": 384,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 306,
+    "stages": {
+     "BUKRYEONG": "통제 유지",
+     "HACHEON": "통제 실패",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "통제 유지"
+    }
+   },
+   {
+    "seed": 808,
+    "day": 25,
+    "alive": false,
+    "cause": "출혈",
+    "steps": 382,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 526,
+    "stages": {
+     "BUKRYEONG": "통제 실패",
+     "HACHEON": "통제 실패",
+     "BAEKSAN": "광역 교통 제한",
+     "DOUNSAN": "통제 유지"
+    }
+   }
+  ],
+  "ms": 5469
+ },
+ {
+  "id": "M",
+  "title": "이전 버전(v1.0) 저장 변환: 위치·물자·거점·감염 시각·NPC 대화 기록 보존",
+  "checks": [
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 변환 성공 "
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 시간 보존 (69분)"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 위치 보존: OFFICE → OFFICE"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 현금·잔고 보존"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 배낭 물품 보존"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 감염 발생 시각·상태 보존 (DAY 3 08:00)"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 동료 대화 진행 보존 (2 → 2)"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 변환 결과가 v1.1 형식 검증 통과"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_pre.json 변환 후 12시간 진행 정상 "
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 변환 성공 "
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 시간 보존 (399분)"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 위치 보존: OFFICE → OFFICE"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 현금·잔고 보존"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 배낭 물품 보존"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 감염 발생 시각·상태 보존 (DAY 0 09:29)"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 동료 대화 진행 보존 (2 → 2)"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 변환 결과가 v1.1 형식 검증 통과"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 확보 거점 보존"
+   },
+   {
+    "ok": true,
+    "msg": "v10_save_post.json 변환 후 12시간 진행 정상 "
+   }
+  ],
+  "ok": true,
+  "notes": [
+   "v10_save_pre.json 변환 안내: ",
+   "v10_save_post.json 변환 안내: 북령산업 사무동 · 직장 거점을 모든 구역 확보 상태로 이관했습니다."
+  ],
+  "ms": 37
+ }
+]

@@ -85,7 +85,7 @@
 .badge{display:inline-block;min-width:16px;margin-left:4px;padding:0 5px;border-radius:9px;background:#b6493f;color:#fff;font-size:10px;font-style:normal}.badge:empty{display:none}
 .dock button.dimmed{opacity:.6}
 .modbtns{display:flex;gap:6px}.modal{width:min(1080px,100%)}
-#toasts{position:fixed;right:14px;top:14px;z-index:300;display:flex;flex-direction:column;gap:6px;max-width:min(420px,92vw)}
+#toasts{position:fixed;right:14px;bottom:70px;z-index:300;display:flex;flex-direction:column;gap:6px;max-width:min(420px,92vw)}
 .toast{padding:12px 15px;background:#1b382b;color:#e8f2e6;border:1px solid #7cac82;box-shadow:0 10px 30px #000a;font-size:13px;line-height:1.5;transition:opacity .5s}.toast.warn{background:#3a2d1c;border-color:#b98a4a}.toast.danger{background:#3e1f1f;border-color:#c0645c}.toast.sms{background:#1d2c3d;border-color:#6f9cc8}.toast.goal{background:#2d3b1d;border-color:#a7cf6a}.toast.out{opacity:0}
 #errbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:400;background:#4a1d1d;color:#ffe2dc;padding:10px 14px;font-size:13px;gap:10px;align-items:center;flex-wrap:wrap;border-top:2px solid #d0695e}#errbar.show{display:flex}#errbar button{background:#6b2b28;color:#fff;border:1px solid #d0695e;padding:6px 10px}
 .result-card{border:1px solid #60946f;background:#13291e;padding:10px 12px;margin:0 0 10px;font-size:12.5px;color:#d9e9d8;line-height:1.6}.result-card.int{border-color:#c49448;background:#2c2416}.result-card.fail{border-color:#a05a54;background:#2a1b1b}
@@ -132,7 +132,7 @@ body.modal-open{overflow:hidden}
  .tabs{top:-10px}.tab{font-size:14px}.bgrid,.objgrid,.invgrid,.routes{grid-template-columns:1fr}.kvs{grid-template-columns:1fr}
  .citylbl{font-size:24px}.citysub{font-size:16px}.routelbl{font-size:16px}
  .storybody{max-height:none}.choices{grid-template-columns:1fr!important}.abtn{width:100%}.floor{flex-direction:column}.room{min-width:46%}
- #toasts{left:8px;right:8px;top:8px;max-width:none}
+ #toasts{left:8px;right:8px;bottom:64px;max-width:none}
 }
 @media(max-width:420px){.hud{grid-template-columns:1fr 1fr!important}.hudbox:nth-child(5){grid-column:1/-1}.logo{font-size:22px!important}}
 </style></head>
@@ -1796,7 +1796,7 @@ function runAction(id, args = {}){
   return { ok, ctx, delta };
 }
 function interruptLabel(k){ return { outbreak:'감염 사태 발생', crisis:'긴급 상황', night:'야간 사건', event:'돌발 사건', death:'사망', encounter:'조우' }[k] || k; }
-function afterAction(){ updateGoals(); checkEndingTriggers(); save(); HOOK.render(); }
+function afterAction(){ updateGoals(); checkEndingTriggers(); popQueue(); save(); HOOK.render(); }
 
 /* ---------- 인벤토리 · 보관 ---------- */
 function hasItem(id, n = 1){ return (st.player.inv[id] || 0) >= n; }
@@ -1832,7 +1832,7 @@ defAction('eat', { name:'식사', title:'식사',
   cond:a => { const id = a.item || FOOD_IDS.find(f => nearby(f) > 0); return id && nearby(id) > 0 ? null : '지금 접근할 수 있는 음식이 없다.'; },
   time:a => 12, run:(a, ctx) => {
     const id = a.item || ['crop','ration','can','rice','ramen','meal','jerky','bar','cereal','preserved'].find(f => nearby(f) > 0);
-    takeNearby(id, 1); let h = ITEMS[id].hunger || 15;
+    if (!id || !takeNearby(id, 1)){ ctx.lines.push('먹으려던 음식이 그 사이 없어졌다.'); return false; } let h = ITEMS[id].hunger || 15;
     const b = baseHere(); const hot = b && (powered(b.id, true) || b.stove.on) && ['ramen','rice'].includes(id);
     if (hot){ h = Math.round(h * 1.4); ctx.lines.push('🔥 데워 먹었다. 포만감이 더 오래 간다.'); }
     st.player.hunger = clamp(st.player.hunger - h); st.player.stress = clamp(st.player.stress - (hot ? 3 : 1));
@@ -1855,6 +1855,7 @@ defAction('useItem', { name:'물품 사용',
   time:a => ({ bandage:15, disinf:15, pain:3, ors:10, medkit:25, antibiotic:3, gas:10, wood:10 }[a.item] ?? 5),
   run:(a, ctx) => {
     const p = st.player, id = a.item, it = ITEMS[id];
+    if (nearby(id) < 1){ ctx.lines.push(it.name + '이(가) 그 사이 없어졌다.'); return false; }
     if (it.type === 'food'){ takeNearby(id); p.hunger = clamp(p.hunger - (it.hunger || 15)); return; }
     if (it.type === 'water'){ takeNearby(id); p.thirst = clamp(p.thirst - (it.thirst || 18)); return; }
     if (id === 'bandage'){ takeNearby(id); p.pain = clamp(p.pain - 11); p.bleeding = 0; if (p.pain < 10) p.injury = '없음'; ctx.lines.push('출혈을 멈추고 상처를 감쌌다.'); }
@@ -1923,7 +1924,7 @@ defAction('work', { name:'근무', title:'사무실 근무', activity:'work',
       tf.state = 'done'; addMemory('tae', 'covered_shift', 'DAY ' + d + ', 가족과의 약속이 있던 날 점검 보고서를 대신 마무리해 줬다'); ctx.lines.push('📝 김태훈의 점검 보고서를 대신 마무리했다 (+60분, 무급). 김태훈 신뢰 상승.'); }
     const pay = Math.round(PAY_PER_DAY * Math.min(1, st.work.minutes[d] / 540) / 100) * 100;
     st.work.paid[d] = pay; st.player.bank += pay; st.history.stats.workDays++;
-    ctx.title = '퇴근 — 급여 정산 완료';
+    ctx.title = '퇴근 — 급여 정산 완료'; record('근무 완료 (' + durText(st.work.minutes[d]) + ') · 급여 ' + nfmt(pay) + '원 입금', 'econ');
     ctx.lines.push('💰 오늘 근무 ' + durText(st.work.minutes[d]) + ' → 급여 ' + nfmt(pay) + '원이 통장으로 입금됐다.' + (pay < PAY_PER_DAY ? ' (지각한 만큼 차감)' : ''));
     setMono(pick(['오늘도 무사히 끝났다. 이제 집에 가자.','급여가 들어왔다. 퇴근하고 장을 좀 봐야 할 것 같은데.','하루가 끝났다. 뉴스가 좀 이상하긴 한데… 일단 쉬자.','근무 끝. 남은 시간은 뭘 할까?']));
   } });
@@ -1949,6 +1950,9 @@ defAction('buy', { name:'구매',
     return null; },
   time:6, run:(a, ctx) => {
     const bid = st.player.loc.b, bs = st.buildings[bid], price = priceOf(bid, a.item), p = st.player;
+    // 계산대까지 가는 사이 상황이 바뀌었을 수 있다 (다른 손님의 구매·영업 중단)
+    if (!(bs.stock[a.item] > 0)){ ctx.lines.push('계산대에 가는 사이 마지막 재고가 팔렸다.'); return false; }
+    if (shopReason(bid)){ ctx.lines.push('그 사이 ' + shopReason(bid)); return false; }
     if (a.item === 'bike'){ if (st.vehicles.bike.owned){ ctx.lines.push('이미 자전거가 있다.'); return false; } }
     const dst = a.item === 'bike' ? '상점 앞 거치대' : stash(a.item, 1); if (!dst){ ctx.lines.push('소지 무게·보관 공간이 부족해 구매하지 못했다.'); return false; }
     const card = cardOK(B[bid].city) && p.bank >= price; if (card) p.bank -= price; else p.cash -= price;
@@ -2744,7 +2748,14 @@ function showStory(id, ctx = {}, urgent = true){
   st.events.current = { id, ctx, at:now() }; markSeen(id); record('사건: ' + storyTitle(st.events.current), 'story'); return true;
 }
 function storyTitle(ev){ const s = STORY[ev.id]; return typeof s.title === 'function' ? s.title(ev.ctx) : s.title; }
-function popQueue(){ if (!st.events.current && st.events.queue.length && !blockingState()){ const q = st.events.queue.shift(); st.events.current = { id:q.id, ctx:q.ctx, at:now() }; markSeen(q.id); } }
+function popQueue(){
+  while (!st.events.current && st.events.queue.length && !blockingState()){
+    const q = st.events.queue.shift();
+    if (q.ctx?.b && (st.player.travel || q.ctx.b !== st.player.loc.b)) continue;   // 그 장소를 떠났다면 장소 사건은 사라진다
+    if (q.ctx?.until && now() > q.ctx.until) continue;
+    st.events.current = { id:q.id, ctx:q.ctx, at:now() }; markSeen(q.id); record('사건: ' + storyTitle(st.events.current), 'story');
+  }
+}
 function chain(id){ return st.events.chains[id] || (st.events.chains[id] = { stage:0, history:[], started:now(), last:now() }); }
 function advanceChain(id, stage, info = {}){ const c = chain(id); if (stage <= c.stage) return false; c.stage = stage; c.last = now(); c.history.push(Object.assign({ stage, at:now() }, info)); return true; }
 defAction('storyChoice', { name:'선택', allowBlocked:true, title:a => storyTitle(st.events.current || { id:'intro', ctx:{} }),
@@ -2866,12 +2877,12 @@ function preludeEvents(){
   const ph = preludePhase(), h = hourOf(), b = st.player.loc.b;
   if (st.player.travel || blockingState()) return;
   // 첫날 저녁 친구 약속 (일상 이벤트)
-  if (dayOf() === 0 && h === 17 && !seen('friend_msg')) showStory('friend_msg', {}, false);
+  if (dayOf() === 0 && h === 17 && !seen('friend_msg') && !st.events.queue.some(q => q.id === 'friend_msg')) showStory('friend_msg', { until:now() + 180 }, false);
   if (ph < 1 || h < 10 || h > 20 || st.events.lastMinor === dayOf()) return;
   const map = { OFFICE:['v09officeRumor','v09delivery'], MART:['v09marketRumor'], PHARM:['v09clinic'], HOME:['v09familyCall'] };
   const cands = (map[b] || []).filter(id => !seen(id) && (id !== 'v09officeRumor' || ph >= 2));
   if (!cands.length || !chance(30 + ph * 8)) return;
-  st.events.lastMinor = dayOf(); showStory(pick(cands), {}, false);
+  st.events.lastMinor = dayOf(); showStory(pick(cands), { b, until:now() + 120 }, false);
 }
 function favorCheck(){
   if (st.world.started || st.player.loc.b !== 'OFFICE' || isWeekend()) return false;
@@ -2945,10 +2956,10 @@ function shelterChain(){
     if (st.player.registered === 'BUKRYEONG') record('등록했던 중앙체육관 대피소가 무너졌다. 공식 대피 경로가 끊겼다.', 'danger'); }
 }
 function onArrive(bid, ctx){
-  if (bid === 'HOSP' && chain('hospital').stage >= 1 && !seen('hosp_visit')) showStory('hosp_visit', {}, false);
+  if (bid === 'HOSP' && chain('hospital').stage >= 1 && !seen('hosp_visit')) showStory('hosp_visit', { b:'HOSP' }, false);
   if (bid === 'WAREHOUSE' && st.groups.raiders.active && !seen('raider_gate')) showStory('raider_gate', {}, true);
-  if (st.npcs.seoa.alive && st.npcs.seoa.loc.b === bid && st.npcs.seoa.story.fled && !seen('doctor')) showStory('doctor', {}, false);
-  if (bid === 'MART' && st.events.dinner && !st.events.dinner.done && hourOf() >= 18 && hourOf() <= 21) showStory('dinner', {}, false);
+  if (st.npcs.seoa.alive && st.npcs.seoa.loc.b === bid && st.npcs.seoa.story.fled && !seen('doctor')) showStory('doctor', { b:bid }, false);
+  if (bid === 'MART' && st.events.dinner && !st.events.dinner.done && st.events.dinner.day === dayOf() && hourOf() >= 18 && hourOf() <= 21) showStory('dinner', { b:'MART' }, false);
   if (st.npcs.soo.missing && bid === 'HOSP' && st.npcs.soo.alive) ctx?.lines.push('📱 이수진은 3층 병동 복도에 있다. 그 구역의 감염자를 처리해야 구출할 수 있다.');
 }
 
@@ -2965,12 +2976,13 @@ defAction('nightChoice', { name:'야간 대응', allowBlocked:true, title:a => '
     const done = () => { st.events.night = null; HOOK.closeBlocking?.('night'); };
     if (a.c === 'observe'){ if (e.observed) return; spend(6); e.observed = true; e.info = e.kind === 'knock' ? (e.identity === 'real' ? '초췌한 얼굴의 생존자가 한 명 보인다.' : e.identity === 'infected' ? '문 앞의 사람은 대답 없이 문에 머리를 박고 있다.' : '인기척이 두 명 이상이다. 누군가 뒤쪽에 몸을 숨겼다.') : e.kind === 'intruder' ? (e.identity === 'infected' ? '감염자 하나가 출입문을 계속 밀고 있다.' : '누군가 잠금장치를 공구로 시험하고 있다.') : '주변의 빛과 움직임을 확인했다.'; ctx.lines.push('👁 ' + e.info); return; }
     if (a.c === 'open'){ spend(4);
-      if (e.kind === 'knock' && e.identity === 'real'){ addMemory('minho', 'rescued', '한밤중 문을 열어 물과 쉴 곳을 내줬다', 25); const m = st.npcs.minho; m.met = m.known = true; m.loc = { city:p.loc.city, b:p.loc.b }; takeNearby('water05'); st.events.threads.push({ kind:'gratitude', at:now() + 2 * 1440 }); ctx.lines.push('🚪 문 앞의 생존자 정민호를 들였다. 물을 나눠 주자 그는 며칠 뒤 꼭 보답하겠다며 새벽에 떠났다.'); m.loc = { city:p.loc.city, b:'CONV' }; }
+      if (e.kind === 'knock' && e.identity === 'real' && st.npcs.minho.met){ takeNearby('water05'); observeCity(p.loc.city, '방문자 증언'); p.stress = clamp(p.stress - 3); ctx.lines.push('🚪 지친 생존자 가족에게 물을 나눠 줬다. 그들은 ' + CITIES[p.loc.city].name + ' 외곽 상황을 알려 주고 새벽에 떠났다.'); }
+      else if (e.kind === 'knock' && e.identity === 'real'){ addMemory('minho', 'rescued', '한밤중 문을 열어 물과 쉴 곳을 내줬다', 25); const m = st.npcs.minho; m.met = m.known = true; m.loc = { city:p.loc.city, b:p.loc.b }; takeNearby('water05'); st.events.threads.push({ kind:'gratitude', at:now() + 2 * 1440 }); ctx.lines.push('🚪 문 앞의 생존자 정민호를 들였다. 물을 나눠 주자 그는 며칠 뒤 꼭 보답하겠다며 새벽에 떠났다.'); m.loc = { city:p.loc.city, b:'CONV' }; }
       else if (e.kind === 'knock' && e.identity === 'infected'){ st.events.night = null; startEncounter({ kind:'zombie', source:'room', b:p.loc.b, count:1, noticed:true }); return; }
       else if (e.kind === 'knock'){ playerDamage(12); p.stress = clamp(p.stress + 15); if (b) b.barricade = Math.max(0, b.barricade - 6); const lost = Object.keys(b?.storage || {}).filter(k => ITEMS[k].type === 'food').slice(0, 2); for (const k of lost) addTo(b.storage, k, -1); ctx.lines.push('⚠ 숨어 있던 사람들이 밀고 들어와 식량을 빼앗았다. 몸싸움 중 다쳤다.'); }
       else ctx.lines.push('문밖을 확인하고 다시 잠갔다.');
       return done(); }
-    if (a.c === 'refuse'){ spend(8); if (e.kind === 'knock' && e.identity === 'real'){ st.events.threads.push({ kind:'visitorTrace', at:now() + 2 * 1440 }); ctx.lines.push('도움을 청한 사람을 돌려보냈다. 문밖에서 잠시 울음소리가 들리다 사라졌다.'); p.stress = clamp(p.stress + 4); } else ctx.lines.push('숨을 죽이고 소리가 사라질 때까지 기다렸다.'); return done(); }
+    if (a.c === 'refuse'){ spend(8); if (e.kind === 'knock' && e.identity === 'real'){ if (!seen('visitorTrace') && !st.events.threads.some(t => t.kind === 'visitorTrace')) st.events.threads.push({ kind:'visitorTrace', at:now() + 2 * 1440 }); ctx.lines.push('도움을 청한 사람을 돌려보냈다. 문밖에서 잠시 울음소리가 들리다 사라졌다.'); p.stress = clamp(p.stress + 4); } else ctx.lines.push('숨을 죽이고 소리가 사라질 때까지 기다렸다.'); return done(); }
     if (a.c === 'reinforce'){ if (!b) return; spend(18); b.barricade = clamp(b.barricade + 5, 0, 40); ctx.lines.push('🛠 출입문을 보강했다. 방어력 ' + baseDefense(b)); return done(); }
     if (a.c === 'hide'){ spend(20); const safe = clamp(50 + (b ? baseDefense(b) * .4 : 0) - (st.buildings[p.loc.b]?.noise || 0) * .2, 15, 93);
       if (!chance(safe)){ if (b) b.barricade = Math.max(0, b.barricade - 8); p.stress = clamp(p.stress + 9); ctx.lines.push('⚠ 한동안 문이 공격당했다. 문틀이 손상됐다.'); if (e.kind === 'intruder' && e.identity === 'infected' && chance(35)){ st.events.night = null; startEncounter({ kind:'zombie', source:'room', b:p.loc.b, count:1, noticed:true }); return; } }
@@ -3609,7 +3621,7 @@ function buildingCard(bid, sameCity){
   if (d.store) rows.push(['운영 상태', k?.shop ? shopLabel(k.shop) + ' <small>(' + ago(k.at) + ')</small>' : bs.visited && !st.world.started ? shopLabel(bs.shopMode) : '미확인']);
   if (st.world.started) rows.push(['위험 정보', k?.danger != null ? k.danger + '/100 <small>(' + esc(k.source) + ', ' + ago(k.at) + ')</small>' + (k.rumor ? ' <span class="amber">소문</span>' : '') : '미확인']);
   rows.push(['탐험', bs.visited ? Object.values(bs.rooms).filter(r => r.visited).length + '/' + Object.keys(bs.rooms).length + '개 구역 방문 · 마지막 ' + ago(bs.lastVisit) : '미방문']);
-  rows.push(['특수시설', bs.surveyed ? (Object.values(bs.rooms).flatMap(r => r.facs).map(f => FAC[f].name).join(', ') || '없음') : '미확인 (현장 조사 필요)']);
+  rows.push(['시설', bs.surveyed ? (Object.values(bs.rooms).flatMap(r => r.facs).map(f => FAC[f].name).join(', ') || '없음') : '미확인 (현장 조사 필요)']);
   rows.push(['거점', base?.designated ? '✓ 확보한 거점' : d.base ? (st.world.started ? '거점화 가능 · ' + claimSteps(bid, Object.keys(bs.rooms)[0]).filter(s => s[1]).length + '/8단계' : '사태 이후 거점화 가능') : '부적합']);
   if (k?.occupied || (bs.surveyed && bs.occupiedBy)) rows.push(['점유', esc(GROUP_DEF[k?.occupied || bs.occupiedBy].name)]);
   const npcs = Object.values(st.npcs).filter(n => n.alive && (cur ? n.loc.b === bid && !n.travel : st.intel.npcs[n.id]?.b === bid));

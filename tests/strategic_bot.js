@@ -12,8 +12,8 @@ function strategic(E, seed){
     if (!p.alive || S.ending?.final) return false;
     if (S.ending) return act('endingChoice', { c:'continue' }), true;
     if (ev.crisis){ const o = E.crisisOptions(); const pref = ['stairs','lock','water','continue','shelter']; return act('crisisChoice', { c:(o.find(x => pref.includes(x.c)) || o[0]).c }), true; }
-    if (ev.combat) return act('fight', { c: p.hp < 65 || ev.combat.enemies.filter(x => x.hp > 0).length > 1 ? 'flee' : 'attack' }), true;
-    if (ev.encounter) return act('encChoice', { c: ev.encounter.tried.includes('hide') ? 'retreat' : (ev.encounter.kind === 'survivor' ? 'talk' : 'hide') }), true;
+    if (ev.combat){ const alive = ev.combat.enemies.filter(x => x.hp > 0); if (p.bleeding > 0 && E.nearby('bandage') && p.hp < 50) return act('fight', { c:'bandage' }), true; return act('fight', { c: p.hp < 75 || alive.length > 1 || alive[0].type.includes('빠른') ? 'flee' : 'attack' }), true; }
+    if (ev.encounter) return act('encChoice', { c: E.nearby('noisemaker') || E.nearby('bat') > 2 ? 'distract' : ev.encounter.tried.includes('hide') ? 'retreat' : (ev.encounter.kind === 'survivor' ? 'talk' : 'retreat') }), true;
     if (ev.night){ const o = E.nightOptions().filter(x => x.on); return act('nightChoice', { c:(o.find(x => ['hide','refuse','power','medical'].includes(x.c)) || o[0]).c }), true; }
     if (ev.current){ const o = E.STORY[ev.current.id].options(ev.current.ctx); return act('storyChoice', { i:0 }), true; }
     if (ev.travelEvent){ act('travelTurnBack'); S.events.travelEvent = null; return true; }
@@ -27,12 +27,16 @@ function strategic(E, seed){
       const wd = !E.isWeekend(), m = E.minOfDay();
       if (here === 'HOME' && wd && m < 600 && !S.work.paid[E.dayOf()]) return act('moveTo', { b:'OFFICE' }), true;
       if (here === 'OFFICE' && wd && m < 1080 && !S.work.paid[E.dayOf()]) { const r = act('work'); if (r.ok || fails < 2) return true; }
-      // 퇴근 후 장보기: 집 비축 목표 식량 14, 물 12병
-      const stockF = E.foodTotal(), stockW = E.waterTotal();
-      if (here === 'OFFICE' || (here !== 'HOME' && here !== 'MART')){ if ((stockF < 14 || stockW < 18) && S.player.bank > 60000 && m < 1260) return act('moveTo', { b:'MART' }), true; return act('moveTo', { b:'HOME' }), true; }
-      if (here === 'MART'){ const want = stockW < 18 ? 'water' : stockF < 14 ? 'can' : null; if (want && S.buildings.MART.stock[want] > 0 && m < 1300){ const r = act('buy', { item:want }); if (r.ok) return true; } return act('moveTo', { b:'HOME' }), true; }
+      // 퇴근 후 장보기: 집 비축 목표 식량 28, 물 50L, 의약품
+      const stockF = E.foodTotal(), stockW = E.waterTotal(), med = E.nearby('bandage') + E.nearby('disinf');
+      const needMart = (stockF < 28 || stockW < 50) && S.player.bank > 40000, needPharm = med < 8 && S.player.bank > 40000;
+      if (here === 'OFFICE' || (here !== 'HOME' && here !== 'MART' && here !== 'PHARM')){ if (needMart && m < 1260) return act('moveTo', { b:'MART' }), true; if (needPharm && m < 1200) return act('moveTo', { b:'PHARM' }), true; return act('moveTo', { b:'HOME' }), true; }
+      if (here === 'MART'){ const want = stockW < 50 ? (S.buildings.MART.stock.water > 0 ? 'water' : 'water05') : stockF < 28 ? ['can','rice','meal','bar'].find(k => S.buildings.MART.stock[k] > 0) : null; if (want && S.buildings.MART.stock[want] > 0 && m < 1300){ const r = act('buy', { item:want }); if (r.ok) return true; if (/무게|공간/.test(r.msg || '') || fails > 1) return act('moveTo', { b:'HOME' }), true; } if (needPharm && m < 1200) return act('moveTo', { b:'PHARM' }), true; return act('moveTo', { b:'HOME' }), true; }
+      if (here === 'OUTDOOR'){ if (!p.inv.jacket && S.buildings.OUTDOOR.stock.jacket > 0){ const r = act('buy', { item:'jacket' }); if (r.ok) return true; } if (!E.nearby('bedding') && S.buildings.OUTDOOR.stock.bedding > 0){ const r = act('buy', { item:'bedding' }); if (r.ok) return true; } return act('moveTo', { b:'HOME' }), true; }
+      if (here === 'PHARM'){ const want = E.nearby('bandage') < 5 ? 'bandage' : 'disinf'; if (needPharm && S.buildings.PHARM.stock[want] > 0){ const r = act('buy', { item:want }); if (r.ok) return true; } return act('moveTo', { b:'HOME' }), true; }
       if (here === 'HOME'){ for (const k of Object.keys(p.inv)) if (['water','can','rice','bar'].includes(k) && p.inv[k] > 2){ act('transfer', { item:k, from:'inv', to:'base', n:p.inv[k] - 2 }); return true; }
         if (H.water < H.cleanCap && S.cities.BUKRYEONG.water > 40) return act('baseRes', { k:'tap' }), true;
+        if (E.weekday() === 5 && m < 900 && !p.inv.jacket && S.player.bank > 100000) return act('moveTo', { b:'OUTDOOR' }), true;
         return act('sleep', { hours: m > 1260 || m < 360 ? 8 : 2 }), true; }
       return act('rest', { hours:1 }), true;
     }
@@ -43,10 +47,11 @@ function strategic(E, seed){
       if (H.water < 6 && S.cities.BUKRYEONG.water > 40) return act('baseRes', { k:'tap' }), true;
       if (H.water < 6 && E.nearby('water') && H.water + 2 <= H.cleanCap) return act('baseRes', { k:'pour' }), true;
       if (p.fatigue > 60 || E.isNight()) return act('sleep', { hours:8 }), true;
-      if (E.foodTotal() >= 4 && E.waterTotal() >= 3) return act('rest', { hours:3 }), true;
+      if (!H.bedReady && E.nearby('bedding')) return act('upgrade', { k:'bedding' }), true;
+      if (E.foodTotal() >= 2 && E.waterTotal() >= 2) return act('rest', { hours:3 }), true;
       // 식량·물 부족 → 인근 수색
       const targets = ['APT_B','CONV','MART','BIKE','OUTDOOR','PHARM','TOOL','TAE_HOME','GYM'];
-      const tgt = targets.find(b => !(S.botDone && S.botDone[b]) && Object.values(S.buildings[b].objects).some(o => !o.searched || Object.keys(o.loot).some(k => ['water','water05','can','rice','bar','meal','ramen','cereal','jerky'].includes(k))));
+      const tgt = targets.find(b => !(S.botDone && S.botDone[b]) && (S.intel.buildings[b]?.danger ?? 0) < 45 && E.cityPressure('BUKRYEONG') < 80 && Object.values(S.buildings[b].objects).some(o => !o.searched || Object.keys(o.loot).some(k => ['water','water05','can','rice','bar','meal','ramen','cereal','jerky'].includes(k))));
       if (tgt) return act('moveTo', { b:tgt }), true;
       return act('rest', { hours:4 }), true;
     }

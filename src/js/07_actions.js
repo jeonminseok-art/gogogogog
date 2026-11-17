@@ -59,7 +59,7 @@ function runAction(id, args = {}){
   return { ok, ctx, delta };
 }
 function interruptLabel(k){ return { outbreak:'감염 사태 발생', crisis:'긴급 상황', night:'야간 사건', event:'돌발 사건', death:'사망', encounter:'조우' }[k] || k; }
-function afterAction(){ updateGoals(); checkEndingTriggers(); save(); HOOK.render(); }
+function afterAction(){ updateGoals(); checkEndingTriggers(); popQueue(); save(); HOOK.render(); }
 
 /* ---------- 인벤토리 · 보관 ---------- */
 function hasItem(id, n = 1){ return (st.player.inv[id] || 0) >= n; }
@@ -95,7 +95,7 @@ defAction('eat', { name:'식사', title:'식사',
   cond:a => { const id = a.item || FOOD_IDS.find(f => nearby(f) > 0); return id && nearby(id) > 0 ? null : '지금 접근할 수 있는 음식이 없다.'; },
   time:a => 12, run:(a, ctx) => {
     const id = a.item || ['crop','ration','can','rice','ramen','meal','jerky','bar','cereal','preserved'].find(f => nearby(f) > 0);
-    takeNearby(id, 1); let h = ITEMS[id].hunger || 15;
+    if (!id || !takeNearby(id, 1)){ ctx.lines.push('먹으려던 음식이 그 사이 없어졌다.'); return false; } let h = ITEMS[id].hunger || 15;
     const b = baseHere(); const hot = b && (powered(b.id, true) || b.stove.on) && ['ramen','rice'].includes(id);
     if (hot){ h = Math.round(h * 1.4); ctx.lines.push('🔥 데워 먹었다. 포만감이 더 오래 간다.'); }
     st.player.hunger = clamp(st.player.hunger - h); st.player.stress = clamp(st.player.stress - (hot ? 3 : 1));
@@ -118,6 +118,7 @@ defAction('useItem', { name:'물품 사용',
   time:a => ({ bandage:15, disinf:15, pain:3, ors:10, medkit:25, antibiotic:3, gas:10, wood:10 }[a.item] ?? 5),
   run:(a, ctx) => {
     const p = st.player, id = a.item, it = ITEMS[id];
+    if (nearby(id) < 1){ ctx.lines.push(it.name + '이(가) 그 사이 없어졌다.'); return false; }
     if (it.type === 'food'){ takeNearby(id); p.hunger = clamp(p.hunger - (it.hunger || 15)); return; }
     if (it.type === 'water'){ takeNearby(id); p.thirst = clamp(p.thirst - (it.thirst || 18)); return; }
     if (id === 'bandage'){ takeNearby(id); p.pain = clamp(p.pain - 11); p.bleeding = 0; if (p.pain < 10) p.injury = '없음'; ctx.lines.push('출혈을 멈추고 상처를 감쌌다.'); }
@@ -186,7 +187,7 @@ defAction('work', { name:'근무', title:'사무실 근무', activity:'work',
       tf.state = 'done'; addMemory('tae', 'covered_shift', 'DAY ' + d + ', 가족과의 약속이 있던 날 점검 보고서를 대신 마무리해 줬다'); ctx.lines.push('📝 김태훈의 점검 보고서를 대신 마무리했다 (+60분, 무급). 김태훈 신뢰 상승.'); }
     const pay = Math.round(PAY_PER_DAY * Math.min(1, st.work.minutes[d] / 540) / 100) * 100;
     st.work.paid[d] = pay; st.player.bank += pay; st.history.stats.workDays++;
-    ctx.title = '퇴근 — 급여 정산 완료';
+    ctx.title = '퇴근 — 급여 정산 완료'; record('근무 완료 (' + durText(st.work.minutes[d]) + ') · 급여 ' + nfmt(pay) + '원 입금', 'econ');
     ctx.lines.push('💰 오늘 근무 ' + durText(st.work.minutes[d]) + ' → 급여 ' + nfmt(pay) + '원이 통장으로 입금됐다.' + (pay < PAY_PER_DAY ? ' (지각한 만큼 차감)' : ''));
     setMono(pick(['오늘도 무사히 끝났다. 이제 집에 가자.','급여가 들어왔다. 퇴근하고 장을 좀 봐야 할 것 같은데.','하루가 끝났다. 뉴스가 좀 이상하긴 한데… 일단 쉬자.','근무 끝. 남은 시간은 뭘 할까?']));
   } });
@@ -212,6 +213,9 @@ defAction('buy', { name:'구매',
     return null; },
   time:6, run:(a, ctx) => {
     const bid = st.player.loc.b, bs = st.buildings[bid], price = priceOf(bid, a.item), p = st.player;
+    // 계산대까지 가는 사이 상황이 바뀌었을 수 있다 (다른 손님의 구매·영업 중단)
+    if (!(bs.stock[a.item] > 0)){ ctx.lines.push('계산대에 가는 사이 마지막 재고가 팔렸다.'); return false; }
+    if (shopReason(bid)){ ctx.lines.push('그 사이 ' + shopReason(bid)); return false; }
     if (a.item === 'bike'){ if (st.vehicles.bike.owned){ ctx.lines.push('이미 자전거가 있다.'); return false; } }
     const dst = a.item === 'bike' ? '상점 앞 거치대' : stash(a.item, 1); if (!dst){ ctx.lines.push('소지 무게·보관 공간이 부족해 구매하지 못했다.'); return false; }
     const card = cardOK(B[bid].city) && p.bank >= price; if (card) p.bank -= price; else p.cash -= price;

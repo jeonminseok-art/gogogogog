@@ -11,7 +11,14 @@ function showStory(id, ctx = {}, urgent = true){
   st.events.current = { id, ctx, at:now() }; markSeen(id); record('사건: ' + storyTitle(st.events.current), 'story'); return true;
 }
 function storyTitle(ev){ const s = STORY[ev.id]; return typeof s.title === 'function' ? s.title(ev.ctx) : s.title; }
-function popQueue(){ if (!st.events.current && st.events.queue.length && !blockingState()){ const q = st.events.queue.shift(); st.events.current = { id:q.id, ctx:q.ctx, at:now() }; markSeen(q.id); } }
+function popQueue(){
+  while (!st.events.current && st.events.queue.length && !blockingState()){
+    const q = st.events.queue.shift();
+    if (q.ctx?.b && (st.player.travel || q.ctx.b !== st.player.loc.b)) continue;   // 그 장소를 떠났다면 장소 사건은 사라진다
+    if (q.ctx?.until && now() > q.ctx.until) continue;
+    st.events.current = { id:q.id, ctx:q.ctx, at:now() }; markSeen(q.id); record('사건: ' + storyTitle(st.events.current), 'story');
+  }
+}
 function chain(id){ return st.events.chains[id] || (st.events.chains[id] = { stage:0, history:[], started:now(), last:now() }); }
 function advanceChain(id, stage, info = {}){ const c = chain(id); if (stage <= c.stage) return false; c.stage = stage; c.last = now(); c.history.push(Object.assign({ stage, at:now() }, info)); return true; }
 defAction('storyChoice', { name:'선택', allowBlocked:true, title:a => storyTitle(st.events.current || { id:'intro', ctx:{} }),
@@ -133,12 +140,12 @@ function preludeEvents(){
   const ph = preludePhase(), h = hourOf(), b = st.player.loc.b;
   if (st.player.travel || blockingState()) return;
   // 첫날 저녁 친구 약속 (일상 이벤트)
-  if (dayOf() === 0 && h === 17 && !seen('friend_msg')) showStory('friend_msg', {}, false);
+  if (dayOf() === 0 && h === 17 && !seen('friend_msg') && !st.events.queue.some(q => q.id === 'friend_msg')) showStory('friend_msg', { until:now() + 180 }, false);
   if (ph < 1 || h < 10 || h > 20 || st.events.lastMinor === dayOf()) return;
   const map = { OFFICE:['v09officeRumor','v09delivery'], MART:['v09marketRumor'], PHARM:['v09clinic'], HOME:['v09familyCall'] };
   const cands = (map[b] || []).filter(id => !seen(id) && (id !== 'v09officeRumor' || ph >= 2));
   if (!cands.length || !chance(30 + ph * 8)) return;
-  st.events.lastMinor = dayOf(); showStory(pick(cands), {}, false);
+  st.events.lastMinor = dayOf(); showStory(pick(cands), { b, until:now() + 120 }, false);
 }
 function favorCheck(){
   if (st.world.started || st.player.loc.b !== 'OFFICE' || isWeekend()) return false;
@@ -212,10 +219,10 @@ function shelterChain(){
     if (st.player.registered === 'BUKRYEONG') record('등록했던 중앙체육관 대피소가 무너졌다. 공식 대피 경로가 끊겼다.', 'danger'); }
 }
 function onArrive(bid, ctx){
-  if (bid === 'HOSP' && chain('hospital').stage >= 1 && !seen('hosp_visit')) showStory('hosp_visit', {}, false);
+  if (bid === 'HOSP' && chain('hospital').stage >= 1 && !seen('hosp_visit')) showStory('hosp_visit', { b:'HOSP' }, false);
   if (bid === 'WAREHOUSE' && st.groups.raiders.active && !seen('raider_gate')) showStory('raider_gate', {}, true);
-  if (st.npcs.seoa.alive && st.npcs.seoa.loc.b === bid && st.npcs.seoa.story.fled && !seen('doctor')) showStory('doctor', {}, false);
-  if (bid === 'MART' && st.events.dinner && !st.events.dinner.done && hourOf() >= 18 && hourOf() <= 21) showStory('dinner', {}, false);
+  if (st.npcs.seoa.alive && st.npcs.seoa.loc.b === bid && st.npcs.seoa.story.fled && !seen('doctor')) showStory('doctor', { b:bid }, false);
+  if (bid === 'MART' && st.events.dinner && !st.events.dinner.done && st.events.dinner.day === dayOf() && hourOf() >= 18 && hourOf() <= 21) showStory('dinner', { b:'MART' }, false);
   if (st.npcs.soo.missing && bid === 'HOSP' && st.npcs.soo.alive) ctx?.lines.push('📱 이수진은 3층 병동 복도에 있다. 그 구역의 감염자를 처리해야 구출할 수 있다.');
 }
 
@@ -232,12 +239,13 @@ defAction('nightChoice', { name:'야간 대응', allowBlocked:true, title:a => '
     const done = () => { st.events.night = null; HOOK.closeBlocking?.('night'); };
     if (a.c === 'observe'){ if (e.observed) return; spend(6); e.observed = true; e.info = e.kind === 'knock' ? (e.identity === 'real' ? '초췌한 얼굴의 생존자가 한 명 보인다.' : e.identity === 'infected' ? '문 앞의 사람은 대답 없이 문에 머리를 박고 있다.' : '인기척이 두 명 이상이다. 누군가 뒤쪽에 몸을 숨겼다.') : e.kind === 'intruder' ? (e.identity === 'infected' ? '감염자 하나가 출입문을 계속 밀고 있다.' : '누군가 잠금장치를 공구로 시험하고 있다.') : '주변의 빛과 움직임을 확인했다.'; ctx.lines.push('👁 ' + e.info); return; }
     if (a.c === 'open'){ spend(4);
-      if (e.kind === 'knock' && e.identity === 'real'){ addMemory('minho', 'rescued', '한밤중 문을 열어 물과 쉴 곳을 내줬다', 25); const m = st.npcs.minho; m.met = m.known = true; m.loc = { city:p.loc.city, b:p.loc.b }; takeNearby('water05'); st.events.threads.push({ kind:'gratitude', at:now() + 2 * 1440 }); ctx.lines.push('🚪 문 앞의 생존자 정민호를 들였다. 물을 나눠 주자 그는 며칠 뒤 꼭 보답하겠다며 새벽에 떠났다.'); m.loc = { city:p.loc.city, b:'CONV' }; }
+      if (e.kind === 'knock' && e.identity === 'real' && st.npcs.minho.met){ takeNearby('water05'); observeCity(p.loc.city, '방문자 증언'); p.stress = clamp(p.stress - 3); ctx.lines.push('🚪 지친 생존자 가족에게 물을 나눠 줬다. 그들은 ' + CITIES[p.loc.city].name + ' 외곽 상황을 알려 주고 새벽에 떠났다.'); }
+      else if (e.kind === 'knock' && e.identity === 'real'){ addMemory('minho', 'rescued', '한밤중 문을 열어 물과 쉴 곳을 내줬다', 25); const m = st.npcs.minho; m.met = m.known = true; m.loc = { city:p.loc.city, b:p.loc.b }; takeNearby('water05'); st.events.threads.push({ kind:'gratitude', at:now() + 2 * 1440 }); ctx.lines.push('🚪 문 앞의 생존자 정민호를 들였다. 물을 나눠 주자 그는 며칠 뒤 꼭 보답하겠다며 새벽에 떠났다.'); m.loc = { city:p.loc.city, b:'CONV' }; }
       else if (e.kind === 'knock' && e.identity === 'infected'){ st.events.night = null; startEncounter({ kind:'zombie', source:'room', b:p.loc.b, count:1, noticed:true }); return; }
       else if (e.kind === 'knock'){ playerDamage(12); p.stress = clamp(p.stress + 15); if (b) b.barricade = Math.max(0, b.barricade - 6); const lost = Object.keys(b?.storage || {}).filter(k => ITEMS[k].type === 'food').slice(0, 2); for (const k of lost) addTo(b.storage, k, -1); ctx.lines.push('⚠ 숨어 있던 사람들이 밀고 들어와 식량을 빼앗았다. 몸싸움 중 다쳤다.'); }
       else ctx.lines.push('문밖을 확인하고 다시 잠갔다.');
       return done(); }
-    if (a.c === 'refuse'){ spend(8); if (e.kind === 'knock' && e.identity === 'real'){ st.events.threads.push({ kind:'visitorTrace', at:now() + 2 * 1440 }); ctx.lines.push('도움을 청한 사람을 돌려보냈다. 문밖에서 잠시 울음소리가 들리다 사라졌다.'); p.stress = clamp(p.stress + 4); } else ctx.lines.push('숨을 죽이고 소리가 사라질 때까지 기다렸다.'); return done(); }
+    if (a.c === 'refuse'){ spend(8); if (e.kind === 'knock' && e.identity === 'real'){ if (!seen('visitorTrace') && !st.events.threads.some(t => t.kind === 'visitorTrace')) st.events.threads.push({ kind:'visitorTrace', at:now() + 2 * 1440 }); ctx.lines.push('도움을 청한 사람을 돌려보냈다. 문밖에서 잠시 울음소리가 들리다 사라졌다.'); p.stress = clamp(p.stress + 4); } else ctx.lines.push('숨을 죽이고 소리가 사라질 때까지 기다렸다.'); return done(); }
     if (a.c === 'reinforce'){ if (!b) return; spend(18); b.barricade = clamp(b.barricade + 5, 0, 40); ctx.lines.push('🛠 출입문을 보강했다. 방어력 ' + baseDefense(b)); return done(); }
     if (a.c === 'hide'){ spend(20); const safe = clamp(50 + (b ? baseDefense(b) * .4 : 0) - (st.buildings[p.loc.b]?.noise || 0) * .2, 15, 93);
       if (!chance(safe)){ if (b) b.barricade = Math.max(0, b.barricade - 8); p.stress = clamp(p.stress + 9); ctx.lines.push('⚠ 한동안 문이 공격당했다. 문틀이 손상됐다.'); if (e.kind === 'intruder' && e.identity === 'infected' && chance(35)){ st.events.night = null; startEncounter({ kind:'zombie', source:'room', b:p.loc.b, count:1, noticed:true }); return; } }

@@ -104,7 +104,7 @@ function buildingCard(bid, sameCity){
   if (d.store) rows.push(['운영 상태', k?.shop ? shopLabel(k.shop) + ' <small>(' + ago(k.at) + ')</small>' : bs.visited && !st.world.started ? shopLabel(bs.shopMode) : '미확인']);
   if (st.world.started) rows.push(['위험 정보', k?.danger != null ? k.danger + '/100 <small>(' + esc(k.source) + ', ' + ago(k.at) + ')</small>' + (k.rumor ? ' <span class="amber">소문</span>' : '') : '미확인']);
   rows.push(['탐험', bs.visited ? Object.values(bs.rooms).filter(r => r.visited).length + '/' + Object.keys(bs.rooms).length + '개 구역 방문 · 마지막 ' + ago(bs.lastVisit) : '미방문']);
-  rows.push(['특수시설', bs.surveyed ? (Object.values(bs.rooms).flatMap(r => r.facs).map(f => FAC[f].name).join(', ') || '없음') : '미확인 (현장 조사 필요)']);
+  rows.push(['시설', bs.surveyed ? (Object.values(bs.rooms).flatMap(r => r.facs).map(f => FAC[f].name).join(', ') || '없음') : '미확인 (현장 조사 필요)']);
   rows.push(['거점', base?.designated ? '✓ 확보한 거점' : d.base ? (st.world.started ? '거점화 가능 · ' + claimSteps(bid, Object.keys(bs.rooms)[0]).filter(s => s[1]).length + '/8단계' : '사태 이후 거점화 가능') : '부적합']);
   if (k?.occupied || (bs.surveyed && bs.occupiedBy)) rows.push(['점유', esc(GROUP_DEF[k?.occupied || bs.occupiedBy].name)]);
   const npcs = Object.values(st.npcs).filter(n => n.alive && (cur ? n.loc.b === bid && !n.travel : st.intel.npcs[n.id]?.b === bid));

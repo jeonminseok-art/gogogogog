@@ -1,0 +1,48 @@
+built /home/user/gogogogog/DAY_ZERO_LAST_SHELTER_v11.html 1225796 bytes; 14 engine files, 4 ui files
+== 엔진 시나리오 A~H, M ==
+PASS A 일상생활: 자택 시작 → 독백 → 출근 → 동료 대화 → 근무 → 급여 → 퇴근 → 귀가 (102ms)
+PASS B 감염 발생 시점 무작위성 · 근무 중 중단 · 사전 재난 이벤트 차단 (563ms)
+PASS C 북령시 → 하천시 이동 · 연료·시간 · 하천시 건물 · 북령 건물 접근 차단 · 귀환 (23ms)
+PASS D 도로 차단 → 통행 제한 → 우회로 갈아타기 → 이동 중 저장/불러오기 (48ms)
+PASS E 뉴스로 도로 통제 습득 → 지도 마지막 확인 갱신 → 시간 경과 시 오래된 정보 표시 · 통신 장애 (28ms)
+PASS F NPC 기억: 김태훈 부탁 수락/거절 → 신뢰·기억 저장 → 사태 후 후속 연락 차이 (125ms)
+PASS G 거점: 사태 전 불가 → 조사 없이 불가 → 8단계 완료 후 확보 → 시설 자원 소비 (89ms)
+PASS H 장기 플레이: 전략 봇 8시드 Day 32 + 무작위 봇 8시드 — 오류·불변식·반복·저장 무결성 (4958ms)
+PASS M 이전 버전(v1.0) 저장 변환: 위치·물자·거점·감염 시각·NPC 대화 기록 보존 (36ms)
+
+9/9 scenarios passed
+== 추가 시스템 X1~X8 ==
+PASS X1 정부 대응 → 도로 검문소 → 부상 시 통과 거부 → 격리 검사 → 통과
+PASS X2 경제: 재고 감소 · 제한 영업 수량 제한 · 카드 장애 시 현금 · 폐점 재고의 수색 전환 · 재생성 없음
+PASS X3 기반시설 연결: 북령댐 정수장 손상 → 북령·하천 상수도 저하, 백산(우물) 영향 적음 → 댐 점검으로 회복
+PASS X4 NPC 독립 행동: 사태 후 박지연이 실제 도로로 하천시 귀가 / 모든 도로가 막히면 이동 못 함
+PASS X5 연속 사건: 북령 종합병원 — 사전 기사 → 동료 이야기 → 출입 제한 기사 → 방문 → 결과 → 하천 의료원 영향
+PASS X6 결말: 원주 안전구역 도착·검사 통과 → "안전구역 합류" / 감염 시 입소 거부
+PASS X7 지속성: 시설 상태(게이트)·문 개방·탐험 기록이 건물을 떠났다 돌아와도 유지
+PASS X8 수면 중 야간 사건(사태 후만) → 깨어남 → 남은 수면 이어 자기
+
+8/8 extra scenarios passed
+== 무작위 자동 플레이 (10시드, Day 35) ==
+seed 1: steps 738 day 15 DAY 15 04:14 alive false 부상 outbreak DAY 2 13:13 started true errors 0 invariants 0 359ms
+seed 2: steps 1080 day 21 DAY 21 09:04 alive false 굶주림 outbreak DAY 10 12:04 started true errors 0 invariants 0 419ms
+seed 3: steps 569 day 10 DAY 10 22:51 alive false 탈수 outbreak DAY 7 12:56 started true errors 0 invariants 0 198ms
+seed 4: steps 685 day 14 DAY 14 17:21 alive false 굶주림 outbreak DAY 7 15:54 started true errors 0 invariants 0 290ms
+seed 5: steps 458 day 9 DAY 9 17:44 alive false 출혈 outbreak DAY 4 15:45 started true errors 0 invariants 0 185ms
+seed 6: steps 614 day 12 DAY 12 13:37 alive false 굶주림 outbreak DAY 1 14:37 started true errors 0 invariants 0 263ms
+seed 7: steps 854 day 19 DAY 19 04:13 alive false 굶주림 outbreak DAY 9 14:29 started true errors 0 invariants 0 326ms
+seed 8: steps 409 day 7 DAY 7 18:17 alive false 출혈 outbreak DAY 2 09:15 started true errors 0 invariants 0 161ms
+seed 9: steps 684 day 16 DAY 16 23:13 alive false 굶주림 outbreak DAY 10 09:07 started true errors 0 invariants 0 290ms
+seed 10: steps 560 day 10 DAY 10 11:51 alive false 부상 outbreak DAY 2 07:06 started true errors 0 invariants 1 289ms
+  INV [ 'stock CONV.water05=-1' ]
+== 브라우저 종단 테스트 ==
+PASS UI-A 일상: 독백 → 출근 클릭 → 근무 클릭 → 급여 결과 → 퇴근
+PASS UI-C 지도 [도시] 탭 → 하천시 선택 → 경로 카드에서 출발 → 이동 화면 → 도착 → [건물] 탭
+PASS UI-D 이동 중 새로고침(저장→불러오기) 후 같은 위치에서 이동 화면 복원
+PASS UI-E 통신 화면에서 기사 읽기 → 정보 수첩 반영
+PASS UI-G 사태 발생 → 긴급 화면 선택 → 거점 화면 8단계 → 구역 확보
+PASS UI-K 조우 → 전투 화면 → 공격으로 제압 → 결과
+PASS UI-M 모바일(iPhone 13): 가로 넘침 없음 · 지도 건물 탭에서 이동 · 모달 닫기
+PASS UI-L 이전 버전 저장(v1.0 localStorage) 자동 변환 후 실행
+
+8/8 UI tests passed
+exit: scenarios=0 extra=0 ui=0

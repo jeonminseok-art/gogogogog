@@ -82,7 +82,7 @@
 .badge{display:inline-block;min-width:16px;margin-left:4px;padding:0 5px;border-radius:9px;background:#b6493f;color:#fff;font-size:10px;font-style:normal}.badge:empty{display:none}
 .dock button.dimmed{opacity:.6}
 .modbtns{display:flex;gap:6px}.modal{width:min(1080px,100%)}
-#toasts{position:fixed;right:14px;top:14px;z-index:300;display:flex;flex-direction:column;gap:6px;max-width:min(420px,92vw)}
+#toasts{position:fixed;right:14px;bottom:70px;z-index:300;display:flex;flex-direction:column;gap:6px;max-width:min(420px,92vw)}
 .toast{padding:12px 15px;background:#1b382b;color:#e8f2e6;border:1px solid #7cac82;box-shadow:0 10px 30px #000a;font-size:13px;line-height:1.5;transition:opacity .5s}.toast.warn{background:#3a2d1c;border-color:#b98a4a}.toast.danger{background:#3e1f1f;border-color:#c0645c}.toast.sms{background:#1d2c3d;border-color:#6f9cc8}.toast.goal{background:#2d3b1d;border-color:#a7cf6a}.toast.out{opacity:0}
 #errbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:400;background:#4a1d1d;color:#ffe2dc;padding:10px 14px;font-size:13px;gap:10px;align-items:center;flex-wrap:wrap;border-top:2px solid #d0695e}#errbar.show{display:flex}#errbar button{background:#6b2b28;color:#fff;border:1px solid #d0695e;padding:6px 10px}
 .result-card{border:1px solid #60946f;background:#13291e;padding:10px 12px;margin:0 0 10px;font-size:12.5px;color:#d9e9d8;line-height:1.6}.result-card.int{border-color:#c49448;background:#2c2416}.result-card.fail{border-color:#a05a54;background:#2a1b1b}
@@ -129,6 +129,6 @@ body.modal-open{overflow:hidden}
  .tabs{top:-10px}.tab{font-size:14px}.bgrid,.objgrid,.invgrid,.routes{grid-template-columns:1fr}.kvs{grid-template-columns:1fr}
  .citylbl{font-size:24px}.citysub{font-size:16px}.routelbl{font-size:16px}
  .storybody{max-height:none}.choices{grid-template-columns:1fr!important}.abtn{width:100%}.floor{flex-direction:column}.room{min-width:46%}
- #toasts{left:8px;right:8px;top:8px;max-width:none}
+ #toasts{left:8px;right:8px;bottom:64px;max-width:none}
 }
 @media(max-width:420px){.hud{grid-template-columns:1fr 1fr!important}.hudbox:nth-child(5){grid-column:1/-1}.logo{font-size:22px!important}}

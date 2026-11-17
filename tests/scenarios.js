@@ -260,7 +260,7 @@ test('H', '장기 플레이: 전략 봇 8시드 Day 32 + 무작위 봇 8시드 �
     while (E.dayOf() < 32 && n < 30000){ if (!P.step()) break; n++; if (n % 7 === 0) for (const b of invariants(E)) inv.add(b); }
     const st = E.st;
     // 반복 검사: 1회성 사건 재발생, 기사 키 중복, 독백 연속 중복
-    const once = Object.entries(st.events.seen).filter(([k, v]) => !['radio'].includes(k) && E.STORY[k] && v.count > 1);
+    const once = Object.entries(st.events.seen).filter(([k, v]) => !['gunEcho'].includes(k) && E.STORY[k] && v.count > 1);  // gunEcho: 새 총성마다 원인이 다른 후속 사건
     const keys = st.news.items.map(x => x.key); const dupKeys = keys.length - new Set(keys).size;
     const titles = st.news.items.filter(x => x.topic !== 'weather').map(x => x.title + '|' + x.body); const dupTitles = titles.length - new Set(titles).size;
     const journalOrder = st.history.journal.every((j, i, a) => i === 0 || a[i - 1].at >= j.at);

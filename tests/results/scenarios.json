@@ -66,7 +66,7 @@
   ],
   "ok": true,
   "notes": [],
-  "ms": 89
+  "ms": 85
  },
  {
   "id": "B",
@@ -123,7 +123,7 @@
   ],
   "ok": true,
   "notes": [],
-  "ms": 651
+  "ms": 613
  },
  {
   "id": "C",
@@ -180,7 +180,7 @@
   ],
   "ok": true,
   "notes": [],
-  "ms": 39
+  "ms": 27
  },
  {
   "id": "D",
@@ -249,7 +249,7 @@
   ],
   "ok": true,
   "notes": [],
-  "ms": 83
+  "ms": 56
  },
  {
   "id": "E",
@@ -320,7 +320,7 @@
   "notes": [
    "신호: {\"city\":\"BUKRYEONG\",\"tv\":true,\"web\":true,\"sms\":true,\"phone\":true,\"radio\":true,\"sat\":false,\"stations\":{\"KBS\":true,\"BRFM\":true,\"SURV\":false}}"
   ],
-  "ms": 42
+  "ms": 31
  },
  {
   "id": "F",
@@ -363,7 +363,7 @@
   "notes": [
    "수락 플레이 김태훈 상태: 가족과 함께 연립주택에 머무는 중 / 위치 TAE_HOME"
   ],
-  "ms": 152
+  "ms": 131
  },
  {
   "id": "G",
@@ -418,7 +418,7 @@
   "notes": [
    "단계: 현장 조사✓ 구조 확인✓ 내부 위험 점검✓ 최초 구역 탐험✓ 위험 요소 제거✓ 정리·청소✓ 점유 상태 확인✓ 확보○"
   ],
-  "ms": 99
+  "ms": 91
  },
  {
   "id": "H",
@@ -622,7 +622,7 @@
    },
    {
     "ok": true,
-    "msg": "시드마다 도시별 결과가 다름 (8가지)"
+    "msg": "시드마다 도시별 결과가 다름 (6가지)"
    },
    {
     "ok": true,
@@ -631,9 +631,9 @@
   ],
   "ok": true,
   "notes": [
-   "전략 봇 Day 32 생존 1/8: 101:D32 202:✝D8출혈 303:✝D24부상 404:✝D25출혈 505:✝D30출혈 606:✝D23출혈 707:✝D24출혈 808:✝D25출혈",
-   "도시 결과 예: {\"BUKRYEONG\":\"통제 실패\",\"HACHEON\":\"장기 봉쇄\",\"BAEKSAN\":\"광역 교통 제한\",\"DOUNSAN\":\"감염 의심 지역 격리\"} / {\"BUKRYEONG\":\"통제 실패\",\"HACHEON\":\"광역 교통 제한\",\"BAEKSAN\":\"의료시설 지원\",\"DOUNSAN\":\"의료시설 지원\"} / {\"BUKRYEONG\":\"장기 봉쇄\",\"HACHEON\":\"통제 유지\",\"BAEKSAN\":\"통제 유지\",\"DOUNSAN\":\"광역 교통 제한\"} / {\"BUKRYEONG\":\"장기 봉쇄\",\"HACHEON\":\"장기 봉쇄\",\"BAEKSAN\":\"통제 유지\",\"DOUNSAN\":\"회복\"}",
-   "무작위 봇 최장 도달 DAY 20"
+   "전략 봇 Day 32 생존 2/8: 101:D32 202:✝D15굶주림 303:✝D27굶주림 404:✝D28굶주림 505:D32 606:✝D30굶주림 707:✝D28굶주림 808:✝D28굶주림",
+   "도시 결과 예: {\"BUKRYEONG\":\"통제 유지\",\"HACHEON\":\"장기 봉쇄\",\"BAEKSAN\":\"광역 교통 제한\",\"DOUNSAN\":\"통제 유지\"} / {\"BUKRYEONG\":\"장기 봉쇄\",\"HACHEON\":\"광역 교통 제한\",\"BAEKSAN\":\"주민 대피·보호시설 운영\",\"DOUNSAN\":\"통제 유지\"} / {\"BUKRYEONG\":\"장기 봉쇄\",\"HACHEON\":\"통제 실패\",\"BAEKSAN\":\"통제 유지\",\"DOUNSAN\":\"회복\"} / {\"BUKRYEONG\":\"장기 봉쇄\",\"HACHEON\":\"장기 봉쇄\",\"BAEKSAN\":\"통제 유지\",\"DOUNSAN\":\"통제 유지\"}",
+   "무작위 봇 최장 도달 DAY 21"
   ],
   "data": [
    {
@@ -641,6 +641,153 @@
     "day": 32,
     "alive": true,
     "cause": "",
+    "steps": 595,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 379,
+    "stages": {
+     "BUKRYEONG": "통제 유지",
+     "HACHEON": "장기 봉쇄",
+     "BAEKSAN": "광역 교통 제한",
+     "DOUNSAN": "통제 유지"
+    }
+   },
+   {
+    "seed": 202,
+    "day": 15,
+    "alive": false,
+    "cause": "굶주림",
+    "steps": 172,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 193,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "광역 교통 제한",
+     "BAEKSAN": "주민 대피·보호시설 운영",
+     "DOUNSAN": "통제 유지"
+    }
+   },
+   {
+    "seed": 303,
+    "day": 27,
+    "alive": false,
+    "cause": "굶주림",
+    "steps": 479,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 328,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "통제 실패",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "회복"
+    }
+   },
+   {
+    "seed": 404,
+    "day": 28,
+    "alive": false,
+    "cause": "굶주림",
+    "steps": 462,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 385,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "장기 봉쇄",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "통제 유지"
+    }
+   },
+   {
+    "seed": 505,
+    "day": 32,
+    "alive": true,
+    "cause": "",
+    "steps": 494,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 501,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "장기 봉쇄",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "통제 유지"
+    }
+   },
+   {
+    "seed": 606,
+    "day": 30,
+    "alive": false,
+    "cause": "굶주림",
+    "steps": 412,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 407,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "통제 유지",
+     "BAEKSAN": "장기 봉쇄",
+     "DOUNSAN": "통제 유지"
+    }
+   },
+   {
+    "seed": 707,
+    "day": 28,
+    "alive": false,
+    "cause": "굶주림",
+    "steps": 460,
+    "inv": [],
+    "errors": 0,
+    "onceRepeat": [],
+    "dupKeys": 0,
+    "dupTitles": 0,
+    "journalOrder": true,
+    "saveRoundtrip": true,
+    "ms": 354,
+    "stages": {
+     "BUKRYEONG": "장기 봉쇄",
+     "HACHEON": "장기 봉쇄",
+     "BAEKSAN": "통제 유지",
+     "DOUNSAN": "통제 유지"
+    }
+   },
+   {
+    "seed": 808,
+    "day": 28,
+    "alive": false,
+    "cause": "굶주림",
     "steps": 470,
     "inv": [],
     "errors": 0,
@@ -649,163 +796,16 @@
     "dupTitles": 0,
     "journalOrder": true,
     "saveRoundtrip": true,
-    "ms": 411,
-    "stages": {
-     "BUKRYEONG": "통제 실패",
-     "HACHEON": "장기 봉쇄",
-     "BAEKSAN": "광역 교통 제한",
-     "DOUNSAN": "감염 의심 지역 격리"
-    }
-   },
-   {
-    "seed": 202,
-    "day": 8,
-    "alive": false,
-    "cause": "출혈",
-    "steps": 125,
-    "inv": [],
-    "errors": 0,
-    "onceRepeat": [],
-    "dupKeys": 0,
-    "dupTitles": 0,
-    "journalOrder": true,
-    "saveRoundtrip": true,
-    "ms": 159,
-    "stages": {
-     "BUKRYEONG": "통제 실패",
-     "HACHEON": "광역 교통 제한",
-     "BAEKSAN": "의료시설 지원",
-     "DOUNSAN": "의료시설 지원"
-    }
-   },
-   {
-    "seed": 303,
-    "day": 24,
-    "alive": false,
-    "cause": "부상",
-    "steps": 448,
-    "inv": [],
-    "errors": 0,
-    "onceRepeat": [],
-    "dupKeys": 0,
-    "dupTitles": 0,
-    "journalOrder": true,
-    "saveRoundtrip": true,
-    "ms": 317,
-    "stages": {
-     "BUKRYEONG": "장기 봉쇄",
-     "HACHEON": "통제 유지",
-     "BAEKSAN": "통제 유지",
-     "DOUNSAN": "광역 교통 제한"
-    }
-   },
-   {
-    "seed": 404,
-    "day": 25,
-    "alive": false,
-    "cause": "출혈",
-    "steps": 383,
-    "inv": [],
-    "errors": 0,
-    "onceRepeat": [],
-    "dupKeys": 0,
-    "dupTitles": 0,
-    "journalOrder": true,
-    "saveRoundtrip": true,
-    "ms": 494,
+    "ms": 365,
     "stages": {
      "BUKRYEONG": "장기 봉쇄",
      "HACHEON": "장기 봉쇄",
-     "BAEKSAN": "통제 유지",
-     "DOUNSAN": "회복"
-    }
-   },
-   {
-    "seed": 505,
-    "day": 30,
-    "alive": false,
-    "cause": "출혈",
-    "steps": 483,
-    "inv": [],
-    "errors": 0,
-    "onceRepeat": [],
-    "dupKeys": 0,
-    "dupTitles": 0,
-    "journalOrder": true,
-    "saveRoundtrip": true,
-    "ms": 415,
-    "stages": {
-     "BUKRYEONG": "장기 봉쇄",
-     "HACHEON": "장기 봉쇄",
-     "BAEKSAN": "통제 유지",
-     "DOUNSAN": "경찰 통제 확대"
-    }
-   },
-   {
-    "seed": 606,
-    "day": 23,
-    "alive": false,
-    "cause": "출혈",
-    "steps": 375,
-    "inv": [],
-    "errors": 0,
-    "onceRepeat": [],
-    "dupKeys": 0,
-    "dupTitles": 0,
-    "journalOrder": true,
-    "saveRoundtrip": true,
-    "ms": 311,
-    "stages": {
-     "BUKRYEONG": "장기 봉쇄",
-     "HACHEON": "통제 유지",
-     "BAEKSAN": "통제 유지",
-     "DOUNSAN": "장기 봉쇄"
-    }
-   },
-   {
-    "seed": 707,
-    "day": 24,
-    "alive": false,
-    "cause": "출혈",
-    "steps": 384,
-    "inv": [],
-    "errors": 0,
-    "onceRepeat": [],
-    "dupKeys": 0,
-    "dupTitles": 0,
-    "journalOrder": true,
-    "saveRoundtrip": true,
-    "ms": 306,
-    "stages": {
-     "BUKRYEONG": "통제 유지",
-     "HACHEON": "통제 실패",
-     "BAEKSAN": "통제 유지",
-     "DOUNSAN": "통제 유지"
-    }
-   },
-   {
-    "seed": 808,
-    "day": 25,
-    "alive": false,
-    "cause": "출혈",
-    "steps": 382,
-    "inv": [],
-    "errors": 0,
-    "onceRepeat": [],
-    "dupKeys": 0,
-    "dupTitles": 0,
-    "journalOrder": true,
-    "saveRoundtrip": true,
-    "ms": 526,
-    "stages": {
-     "BUKRYEONG": "통제 실패",
-     "HACHEON": "통제 실패",
      "BAEKSAN": "광역 교통 제한",
      "DOUNSAN": "통제 유지"
     }
    }
   ],
-  "ms": 5469
+  "ms": 5193
  },
  {
   "id": "M",
@@ -893,6 +893,6 @@
    "v10_save_pre.json 변환 안내: ",
    "v10_save_post.json 변환 안내: 북령산업 사무동 · 직장 거점을 모든 구역 확보 상태로 이관했습니다."
   ],
-  "ms": 37
+  "ms": 58
  }
 ]

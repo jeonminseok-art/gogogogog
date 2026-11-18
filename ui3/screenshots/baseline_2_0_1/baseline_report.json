@@ -1,0 +1,34 @@
+{
+  "file": "/home/user/gogogogog/ui3/source/DAY_ZERO_2_0_1_UI_ROADSIDE_PATCH.html",
+  "report": [
+    {
+      "viewport": "pc",
+      "homeText": "월요일 아침알람이 울렸다. 월요일, 창밖의 아파트에는 하나둘 불이 들어온다.",
+      "commuteChoice": "북령산업 사무동 · 직장으로 간다4.8 km · 1시간 8분",
+      "officeTitle": "북령산업 사무동 · 직장",
+      "officeText": "알람이 울렸다. 월요일, 창밖의 아파트에는 하나둘 불이 들어온다.",
+      "alarmResidue": true,
+      "hud": {
+        "hidden": false,
+        "display": "block",
+        "text": "생존 상태\n실시간\n체력\n100 / 100\n허기\n17%\n갈증\n15%\n피로\n13%\n스트레스\n7%\n현재 위치\n북령시 북령산업 사무동 · 직장\n6℃ · 350,000원 소지"
+      },
+      "horizontalOverflowPx": 0
+    },
+    {
+      "viewport": "mobile",
+      "homeText": "월요일 아침알람이 울렸다. 월요일, 창밖의 아파트에는 하나둘 불이 들어온다.",
+      "commuteChoice": "북령산업 사무동 · 직장으로 간다4.8 km · 1시간 8분",
+      "officeTitle": "북령산업 사무동 · 직장",
+      "officeText": "알람이 울렸다. 월요일, 창밖의 아파트에는 하나둘 불이 들어온다.",
+      "alarmResidue": true,
+      "hud": {
+        "hidden": false,
+        "display": "none",
+        "text": "생존 상태실시간체력100 / 100허기17%갈증15%피로13%스트레스7%현재 위치북령시 북령산업 사무동 · 직장6℃ · 350,000원 소지"
+      },
+      "horizontalOverflowPx": 0
+    }
+  ],
+  "errors": []
+}

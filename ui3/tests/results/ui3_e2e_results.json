@@ -1,0 +1,1175 @@
+{
+  "summary": {
+    "file": "/home/user/gogogogog/ui3/DAY_ZERO_3_0_UI_INTEGRATED.html",
+    "at": "2026-11-18T13:17:18.926Z",
+    "pass": 194,
+    "fail": 0,
+    "untested": 0
+  },
+  "results": [
+    {
+      "test": "T01 부팅·제목",
+      "name": "외부 네트워크 요청 0건 (부팅·새 게임·이동·전 탭)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "test": "T01 부팅·제목",
+      "name": "file://로 열림, 제목 표시",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T01 부팅·제목",
+      "name": "새 게임 버튼",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T01 부팅·제목",
+      "name": "콘솔·페이지 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "기본 사무직(1)+도보(0) → 11P",
+      "status": "PASS",
+      "detail": "11"
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "전기차(3) 선택 → 8P",
+      "status": "PASS",
+      "detail": "8"
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "강인한 체력(3) → 5P",
+      "status": "PASS",
+      "detail": "5"
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "충돌 특성(허약 체질) 선택 불가 + 사유",
+      "status": "PASS",
+      "detail": "허약 체질 / 강인한 체력 특성이 충돌합니다."
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "무면허 + 전기차 조합 차단",
+      "status": "PASS",
+      "detail": "무면허 특성과 자동차를 함께 선택할 수 없습니다."
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "약점 4P 선택 시 환급 최대 3P → 8P",
+      "status": "PASS",
+      "detail": "{\"ui\":8,\"engine\":{\"ok\":true,\"remaining\":8,\"errors\":[],\"refund\":3}}"
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "선택한 삶으로 시작 (전기차 42 kWh, 강인한 체력 115)",
+      "status": "PASS",
+      "detail": "{\"ch\":{\"name\":\"주인공\",\"job\":\"office\",\"mode\":\"ev\",\"traits\":[\"tough\",\"myopia\",\"insomnia\",\"big_eater\"],\"assets\":[]},\"car\":{\"owned\":true,\"kind\":\"ev\",\"kwh\":42},\"maxHp\":115}"
+    },
+    {
+      "test": "T02 캐릭터 생성(12P)",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "시작 장면: 집·월요일 아침 알람 문구",
+      "status": "PASS",
+      "detail": "월요일 아침 / 알람이 울렸다. 월요일, 창밖의 아파트에는 하나둘 불이 들어온다."
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "실제 위치가 사무동으로 바뀜",
+      "status": "PASS",
+      "detail": "{\"b\":\"OFFICE\",\"m\":68,\"hhmm\":\"09:08\"}"
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "장면 제목이 사무동으로 교체",
+      "status": "PASS",
+      "detail": "북령산업 사무동 · 직장"
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "집 알람 문구가 사무동 장면에 남지 않음",
+      "status": "PASS",
+      "detail": "평소 일하던 사무실. 비상계단, 휴게실, 잠금 가능한 출입문이 있다.동료들 표정이 조금 굳어 보인다. 뉴스 때문일까."
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "상단 시계가 엔진 시각과 같음",
+      "status": "PASS",
+      "detail": "09:08 vs 09:08"
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "시간 변화 강조 (직전 행동 +경과)",
+      "status": "PASS",
+      "detail": "직전 행동 +1시간 8분"
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "HUD 상황 카드가 장소에 맞게 바뀜 (근무 시간 표시)",
+      "status": "PASS",
+      "detail": "생존 상태LIVE체력 양호100 / 100허기 든든함17 / 100갈증 충분함15 / 100피로 개운함13 / 100스트레스 안정7 / 100허기·갈증·피로·스트레스는 높을수록 나쁩니다. 항목을 누르면 원인과 회복 행동이 보입니다.PLACE · 현재 장소북령산업 사무동 · 직장근무 시간09:00–18:00오늘 근무0분위치북령시 북령산업 사무동 · 직장날씨맑"
+    },
+    {
+      "test": "T03 출근 후 장면 교체",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T04 근무·급여",
+      "name": "18:00 퇴근",
+      "status": "PASS",
+      "detail": "18:00"
+    },
+    {
+      "test": "T04 근무·급여",
+      "name": "급여 = 근무 분 비례 (엔진 공식)",
+      "status": "PASS",
+      "detail": "{\"bank\":578100,\"paid\":128100,\"minutes\":532,\"hhmm\":\"18:00\",\"cash\":350000,\"expected\":128100,\"bank0\":450000}"
+    },
+    {
+      "test": "T04 근무·급여",
+      "name": "결과 카드에 급여·통장 변화 표시",
+      "status": "PASS",
+      "detail": "퇴근 — 급여 정산 완료완료 · DAY 0 18:00오늘 근무 8시간 52분 → 급여 128,100원이 통장으로 입금됐다. (지각한 만큼 차감)소요 시간 8시간 52분 (09:08 → 18:00)허기 +15갈증 +20피로 +35스트레스 +4.6통장 +128,100원"
+    },
+    {
+      "test": "T04 근무·급여",
+      "name": "HUD 통장 금액 갱신",
+      "status": "PASS",
+      "detail": "원인과 회복 행동이 보입니다.PLACE · 현재 장소북령산업 사무동 · 직장근무 시간09:00–18:00오늘 근무정산 128,100원위치북령시 북령산업 사무동 · 직장날씨맑음 · 7℃체감 온도18℃현금 · 통장350,000원 · 578,100원휴대전화100%소지 무게2.1 / 25 kg"
+    },
+    {
+      "test": "T05 쇼핑·재고·시간",
+      "name": "편의점 도착",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T05 쇼핑·재고·시간",
+      "name": "돈이 정확히 가격만큼 줄어듦",
+      "status": "PASS",
+      "detail": "{\"pick\":{\"id\":\"water05\",\"name\":\"생수 500mL\",\"price\":900,\"stock\":10,\"cash\":350000,\"bank\":578100,\"m\":660,\"inv\":2},\"after\":{\"stock\":9,\"cash\":350000,\"bank\":577200,\"m\":666,\"inv\":3}}"
+    },
+    {
+      "test": "T05 쇼핑·재고·시간",
+      "name": "재고 1 감소 · 소지품 1 증가",
+      "status": "PASS",
+      "detail": "{\"pick\":{\"id\":\"water05\",\"name\":\"생수 500mL\",\"price\":900,\"stock\":10,\"cash\":350000,\"bank\":578100,\"m\":660,\"inv\":2},\"after\":{\"stock\":9,\"cash\":350000,\"bank\":577200,\"m\":666,\"inv\":3}}"
+    },
+    {
+      "test": "T05 쇼핑·재고·시간",
+      "name": "구매 시간 6분 경과",
+      "status": "PASS",
+      "detail": "6"
+    },
+    {
+      "test": "T05 쇼핑·재고·시간",
+      "name": "상점 시트의 재고 표시가 즉시 갱신",
+      "status": "PASS",
+      "detail": "생수 500mL 구매900원재고 9개 · 0.5 kg"
+    },
+    {
+      "test": "T05 쇼핑·재고·시간",
+      "name": "마지막 재고(생수 500mL 9개)를 산 뒤 재구매 불가 + 사유",
+      "status": "PASS",
+      "detail": "{\"sold\":{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 품절\",\"cost\":\"900원\",\"sub\":\"품절 · 0.5 kg\",\"reqs\":[]},\"engineReason\":\"재고가 없다.\"}"
+    },
+    {
+      "test": "T05 쇼핑·재고·시간",
+      "name": "Esc로 시트 닫힘",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T06 다른 장소 보관함 원격 사용 불가",
+      "name": "자택 보관함은 읽기 전용 목록 (조작 버튼 없음)",
+      "status": "PASS",
+      "detail": "{\"buttons\":0,\"rows\":4,\"note\":\"다른 장소의 보관함입니다. 직접 가야 꺼내 쓸 수 있습니다.\"}"
+    },
+    {
+      "test": "T06 다른 장소 보관함 원격 사용 불가",
+      "name": "엔진도 원격 보관함 이동을 거부",
+      "status": "PASS",
+      "detail": "{\"reason\":\"지금 접근할 수 없는 보관 장소입니다.\",\"eat\":{\"hasFood\":true,\"homeCan\":3,\"nearbyCan\":0}}"
+    },
+    {
+      "test": "T06 다른 장소 보관함 원격 사용 불가",
+      "name": "일상 흐름 전체 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "공구함을 트렁크로 옮김",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "이야기 화면에 출발 계획 장면",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "도시 간 도로에 진입 (차량)",
+      "status": "PASS",
+      "detail": "{\"rid\":\"R4\",\"km\":0,\"mode\":\"car\"}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "고장 장면과 대응 선택지",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "HUD 차량 상태에 고장 표시",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "차량을 길가에 세워 두고 도보 전환",
+      "status": "PASS",
+      "detail": "{\"at\":{\"rid\":\"R4\",\"km\":8,\"parked\":true},\"mode\":\"walk\",\"km\":8}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "걸어서 차량에서 멀어짐 (트렁크 접근 불가)",
+      "status": "PASS",
+      "detail": "{\"km\":17,\"reach\":false}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "멀리서는 재탑승 선택지가 없음",
+      "status": "PASS",
+      "detail": "{\"exists\":false}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "차가 멀면 수리 불가 (엔진 사유) · 수리 선택지 없음",
+      "status": "PASS",
+      "detail": "차량이 현재 위치에 없습니다. 도로상의 차량 위치까지 이동해야 합니다."
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "되돌아오는 길에 세워 둔 차량 지점에서 정확히 멈춤",
+      "status": "PASS",
+      "detail": "{\"km\":8,\"reach\":true,\"last\":\"9 km 이동 · 백산 고개 입구 세워 두었던 차량을 발견했다. 이곳에서 상태를 확인하고 수리하거나 다시 탈 수 있다. ⏱ 소요 시간 2시간 6분 (10:42 → 12:48) 허기 +4.3 갈증 +6 피로 +10\"}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "고장 상태에서는 재탑승 비활성 + 사유",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 자동차의 상태가 나빠 운행할 수 없습니다.\",\"cost\":\"3분\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "수리 선택지에 알려진 조건(공구함·트렁크) 표시, 성공 확률은 비공개",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":false,\"reason\":\"\",\"cost\":\"1시간\",\"sub\":\"성공 여부는 정비 기술·부품·도움에 따라 달라진다\",\"reqs\":[\"u3-req is-risk|! 정비 기술 2\",\"u3-req is-met|✓ 공구함 트렁크\",\"u3-req is-missing|✕ 차량 정비 부품 없음\",\"u3-req is-risk|! 김태훈 없음\"]}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "응급 수리로 고장 해제 (재시도 1회)",
+      "status": "PASS",
+      "detail": "1"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "수리 시도마다 60분 경과 · 성공 시 차체 상태 상승",
+      "status": "PASS",
+      "detail": "{\"r0\":{\"m\":288,\"cond\":87.80472898964409},\"r1\":{\"m\":348,\"cond\":100,\"broken\":false},\"tries\":1}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "차량에 다시 타고 운행 재개 가능",
+      "status": "PASS",
+      "detail": "{\"mode\":\"car\",\"at\":{\"rid\":\"R4\",\"km\":8}}"
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "HUD가 운행 중 차량 정보로 즉시 갱신",
+      "status": "PASS",
+      "detail": "생존 상태LIVE체력 양호100 / 100허기 조금 출출함27 / 100갈증 조금 목마름28 / 100피로 조금 피곤함34 / 100스트레스 안정8 / 100허기·갈증·피로·스트레스는 높을수록 나쁩니다. 항목을 누르면 원인과 회복 행동이 보입니다.ON THE ROAD · 이동 중도시 간 도로도로백산로 (지방도 21호)위치백산 고개 입구 · 8 / 24 km방향북령시 방면이동 수단내연기관 자동차연료23.7 / 50 L차량 상태100%차량 위치곁에 있음차량 상태위치백산로 (지방도 21호) 8km 지점날씨맑음 · 8℃체감 온도20℃현금 "
+    },
+    {
+      "test": "T07 도로 고장·도보·복귀·수리·재탑승",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T07b 집에 둔 공구는 도로 수리에 쓰이지 않음",
+      "name": "시작 자산 공구함은 자택 보관함에 있음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T07b 집에 둔 공구는 도로 수리에 쓰이지 않음",
+      "name": "국도에서 차량 곁이지만 공구가 집에 있으면 수리 불가 + 사유",
+      "status": "PASS",
+      "detail": "{\"rep1\":{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 공구함이나 차량 정비 부품, 또는 김태훈의 도움이 필요합니다. 차량 트렁크도 확인하세요.\",\"cost\":\"1시간\",\"sub\":\"성공 여부는 정비 기술·부품·도움에 따라 달라진다\",\"reqs\":[\"u3-req is-risk|! 정비 기술 2\",\"u3-req is-missing|✕ 공구함 없음\",\"u3-req is-missing|✕ 차량 정비 부품 없음\",\"u3-req is-risk|! 김태훈 없음\"]},\"why\":\"공구함이나 차량 정비 부품, 또는 김태훈의 도움이 필요합니다. 차량 트렁크도 확인하세요.\"}"
+    },
+    {
+      "test": "T07b 집에 둔 공구는 도로 수리에 쓰이지 않음",
+      "name": "조건 칩: 공구함 없음 (집 보관함은 계산에 넣지 않음)",
+      "status": "PASS",
+      "detail": "[\"u3-req is-risk|! 정비 기술 2\",\"u3-req is-missing|✕ 공구함 없음\",\"u3-req is-missing|✕ 차량 정비 부품 없음\",\"u3-req is-risk|! 김태훈 없음\"]"
+    },
+    {
+      "test": "T07b 집에 둔 공구는 도로 수리에 쓰이지 않음",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "사태 발생으로 시내도로 한가운데에서 중단 (긴급 상황)",
+      "status": "PASS",
+      "detail": "{\"lt\":{\"mode\":\"car\",\"el\":4},\"crisis\":true}"
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "긴급 상황이 최우선 장면",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "긴급 대응 후 도로 장면",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "고장 상태에서 이동 재개 비활성 + 사유",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 자동차의 상태가 나빠 운행할 수 없습니다.\",\"cost\":\"›\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "차량 상태 띠 표시 (고장)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "시내도로에서 수리 성공",
+      "status": "PASS",
+      "detail": "1"
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "목적지에 도착하고 차량도 함께 도착",
+      "status": "PASS",
+      "detail": "{\"b\":\"MART\",\"lt\":null,\"at\":{\"b\":\"MART\"}}"
+    },
+    {
+      "test": "T08 시내도로 고장·수리·재개",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "실제 설치 행동으로 축전지 2000 Wh·LED·위성 단말 설치",
+      "status": "PASS",
+      "detail": "{\"cap\":2000,\"led\":true,\"sat\":true,\"dev\":{\"light\":true,\"fridge\":true,\"router\":false,\"heatmat\":false,\"eheater\":false,\"satellite\":true},\"load\":122}"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "부하 = LED 12 + 냉장고 55 + 위성 55 = 122 W (엔진 DEVICES 값)",
+      "status": "PASS",
+      "detail": "{\"cap\":2000,\"led\":true,\"sat\":true,\"dev\":{\"light\":true,\"fridge\":true,\"router\":false,\"heatmat\":false,\"eheater\":false,\"satellite\":true},\"load\":122}"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "\"배터리 방전 122 W\" 표시",
+      "status": "PASS",
+      "detail": "[\"현재 발전량0 W태양광 0 + 발전기 0 (도시 전력 제외)\",\"현재 소비량122 W켜진 기기 합계\",\"배터리 잔량1,700 Wh용량 2,000 Wh\",\"배터리 방전122 W약 13시간 56분 지속\"]"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "공급원 선 중 축전지 선만 금색으로 활성",
+      "status": "PASS",
+      "detail": "[\"wire is-battery is-live\",\"wire is-battery is-live\",\"wire is-battery is-live\",\"wire is-battery is-live\"]"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "도시 전력 선은 비활성",
+      "status": "PASS",
+      "detail": "[\"wire is-battery is-live\",\"wire is-battery is-live\",\"wire is-battery is-live\",\"wire is-battery is-live\"]"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "발전량 0 W · 소비량 122 W · 잔량 1700 Wh 타일",
+      "status": "PASS",
+      "detail": "[\"현재 발전량0 W태양광 0 + 발전기 0 (도시 전력 제외)\",\"현재 소비량122 W켜진 기기 합계\",\"배터리 잔량1,700 Wh용량 2,000 Wh\",\"배터리 방전122 W약 13시간 56분 지속\"]"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "HUD 거주지 카드: 현재 공급 배터리 방전",
+      "status": "PASS",
+      "detail": "리 방전122 W상수도공급 정상식수 저장3 / 12 L실내 온도21℃전기·수도집 관리위치북령시 소나무아파트 자택날씨맑음 · 8℃체감 온도21℃현금 · 통장350,000원 · 450,000원휴대전화100%소지 무게2.1 / 25 kg"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "1시간 휴식 후 축전지 Wh가 부하×시간만큼 감소",
+      "status": "PASS",
+      "detail": "{\"used\":121.99999999999955,\"hours\":1,\"b0\":{\"wh\":1700,\"m\":287},\"b1\":{\"wh\":1578.0000000000005,\"m\":347,\"grid\":false}}"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "패널의 잔량이 즉시 갱신",
+      "status": "PASS",
+      "detail": "현재 발전량0 W태양광 0 + 발전기 0 (도시 전력 제외) | 현재 소비량122 W켜진 기기 합계 | 배터리 잔량1,578 Wh용량 2,000 Wh | 배터리 방전122 W약 12시간 56분 지속"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "축전지 소진 → 엔진이 우선순위대로 기기 자동 차단, 부하 0 W",
+      "status": "PASS",
+      "detail": "{\"wh\":8,\"dev\":{\"light\":false,\"fridge\":false,\"router\":false,\"heatmat\":false,\"eheater\":false,\"satellite\":false},\"load\":0}"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "흐름도: 활성 선 없음 · 분전함 정지 표시",
+      "status": "PASS",
+      "detail": "정전소나무아파트 자택 전력정전 상태입니다. 켜진 기기가 없어 소비 전력은 0 W입니다.도시 전력망정전 · 공급 중단태양광미설치발전기미설치배터리8 / 2,000 Wh분전함켜진 기기 없음LED 조명꺼짐 · 12 W냉장고꺼짐 · 55 W와이파이 공유기꺼짐 · 14 W위성 단말꺼짐 · 55 W도시 전력망정전 · 공급 중단태양광미설치발전기미설치배터리8 / 2,000"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "기기 목록에 \"전력 부족으로 자동 차단\" 표시",
+      "status": "PASS",
+      "detail": "[\"LED 조명거실 · 꺼짐 · DAY 0 13:47 전력 부족으로 자동 차단 · 차단 우선순위 20 W켜기\",\"냉장고부엌 · 꺼짐 · DAY 0 13:47 전력 부족으로 자동 차단 · 차단 우선순위 60 W켜기\",\"와이파이 공유기거실 · 꺼짐 · 차단 우선순위 10 W켜기\",\"전기 매트침실 · 미설치 · 차단 우선순위 30 W설치 필요\",\"전기 히터거실 · 미설치 · 차단 우선순위 40 W설치 필요\",\"위성 단말거실 · 꺼짐 · DAY 0 13:47 전력 부족으로 자동 차단 · 차단 우선순위 10 W켜기\"]"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "전력 복구 시 도시 전력 선으로 전환 + 축전지 충전 표시",
+      "status": "PASS",
+      "detail": "{\"live\":[\"wire is-grid is-live\",\"wire is-grid is-live\"],\"text\":\"도시 전력 공급소나무아파트 자택 전력도시 전력이 집의 기기 55 W를 모두 공급하고 있습니다. 배터리는 +128 W로 충전 중입니다.55 W도시 전력망수전 정상태양광미설치발전기미설치충전 +128 W배터리10 / 2,000 Wh분전함도시 전력 55 WLED 조명꺼짐 · 12 W냉장고작동 · 55 W와이파이 공유기꺼짐 · 14 W위성 단말꺼짐 · 55 W도시 전력망수전 정상태양광미설치발전기미설치배터리10 / 2,000 Wh도시 전력 55 W분전함도시 전력 55 WLED 조명꺼짐 · 12 W냉장고작동 · 55 W와이파이 공유기꺼짐 · 14 W위성 단말꺼짐 · 55 W도시 전력태양광발전기배터리 방전공급 없음(점선)현재 발전량0 W태양광 0 + 발전기 0 (도시 전력 제외)현재 소비량55 W켜진 기기 합계배터리 잔량10 Wh용량 2,000 Wh배터리 충전+128 W\"}"
+    },
+    {
+      "test": "T09 정전·축전지 방전",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T10 태양광 발전량과 실제 부하",
+      "name": "발전량 타일 = 엔진식 태양광 W",
+      "status": "PASS",
+      "detail": "{\"f\":{\"solar\":228,\"load\":122},\"tiles\":[\"현재 발전량228 W태양광 228 + 발전기 0 (도시 전력 제외)\",\"현재 소비량122 W켜진 기기 합계\",\"배터리 잔량900 Wh용량 2,000 Wh\",\"배터리 충전+90 W\"]}"
+    },
+    {
+      "test": "T10 태양광 발전량과 실제 부하",
+      "name": "부하는 태양광이 공급(태양광 선만 활성, 축전지 방전 0)",
+      "status": "PASS",
+      "detail": "{\"tiles\":[\"현재 발전량228 W태양광 228 + 발전기 0 (도시 전력 제외)\",\"현재 소비량122 W켜진 기기 합계\",\"배터리 잔량900 Wh용량 2,000 Wh\",\"배터리 충전+90 W\"],\"live\":[\"wire is-solar is-live\",\"wire is-solar is-live\",\"wire is-solar is-live\",\"wire is-solar is-live\"],\"charge\":1}"
+    },
+    {
+      "test": "T10 태양광 발전량과 실제 부하",
+      "name": "남는 전력만큼 축전지 충전 표시 (+90 W)",
+      "status": "PASS",
+      "detail": "[\"현재 발전량228 W태양광 228 + 발전기 0 (도시 전력 제외)\",\"현재 소비량122 W켜진 기기 합계\",\"배터리 잔량900 Wh용량 2,000 Wh\",\"배터리 충전+90 W\"]"
+    },
+    {
+      "test": "T10 태양광 발전량과 실제 부하",
+      "name": "정전이 유지된 채 1시간 뒤 축전지 Wh 증가 (방전 아님)",
+      "status": "PASS",
+      "detail": "{\"b0\":900,\"b1\":{\"wh\":990.3882390091638,\"grid\":false}}"
+    },
+    {
+      "test": "T10 태양광 발전량과 실제 부하",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "평시 HUD 상수도 공급 정상",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "설치하지 않은 태양광·발전기·배터리는 \"미설치\"로 표시",
+      "status": "PASS",
+      "detail": "[\"도시 전력망수전 정상\",\"태양광미설치\",\"발전기미설치\",\"배터리미설치\",\"분전함도시 전력 69 W\",\"냉장고작동 · 55 W\",\"와이파이 공유기작동 · 14 W\"]"
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "빗물 집수·정수기도 \"미설치\"",
+      "status": "PASS",
+      "detail": "[\"도시 상수도공급률 100%\",\"수도꼭지물 나옴 · 받기 25분/5 L\",\"식수 탱크3 / 12 L\",\"빗물 집수미설치\",\"원수 탱크0 / 0 L\",\"정수기미설치\",\"식수 탱크3 L\"]"
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "HUD 즉시 \"단수\"",
+      "status": "PASS",
+      "detail": "1℃전기·수도집 관리위치북령시 소나무아파트 자택날씨맑음 · 6℃체감 온도21℃현금 · 통장350,000원 · 450,000원휴대전화100%소지 무게2.1 / 25 kg"
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "수돗물 받기 비활성 + 엔진 사유",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 단수 상태다. 수도에서 물이 나오지 않는다.\",\"cost\":\"25분\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "수도 흐름선 비활성",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "단수(수도꼭지 물 안 나옴)와 식수 저장량(L)을 따로 표시",
+      "status": "PASS",
+      "detail": "[\"도시 상수도공급률 20%\",\"수도꼭지물 안 나옴\",\"식수 탱크3 / 12 L\",\"빗물 집수미설치\",\"원수 탱크0 / 0 L\",\"정수기미설치\",\"식수 탱크3 L\"]"
+    },
+    {
+      "test": "T11 단수·상태 즉시 반영",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T12 사태 전·후 선택지",
+      "name": "사태 발생 → 긴급 상황이 강제로 최우선",
+      "status": "PASS",
+      "detail": "긴급 상황"
+    },
+    {
+      "test": "T12 사태 전·후 선택지",
+      "name": "긴급 알림은 assertive 영역으로 전달",
+      "status": "PASS",
+      "detail": "긴급 상황이 발생했습니다. 이야기 화면에서 대응을 고르세요."
+    },
+    {
+      "test": "T12 사태 전·후 선택지",
+      "name": "사태 전: 출근·아침·약속 같은 일상 선택지",
+      "status": "PASS",
+      "detail": "[\"부엌에서 아침을 챙긴다\",\"북령산업 사무동 · 직장으로 간다\",\"박지연에게 저녁 약속을 제안한다\",\"동네 편의점에 들른다\",\"부모님에게 안부를 전한다\",\"잠시 쉰다\"]"
+    },
+    {
+      "test": "T12 사태 전·후 선택지",
+      "name": "사태 후: 생존 선택지 (조사·물·식사·수면)",
+      "status": "PASS",
+      "detail": "[\"물을 마신다\",\"먹을 것을 먹는다\",\"잠을 잔다\",\"잠시 쉰다\",\"지닌 물자로 장비를 만든다\"]"
+    },
+    {
+      "test": "T12 사태 전·후 선택지",
+      "name": "사태 후 출근 선택지 사라짐",
+      "status": "PASS",
+      "detail": "[\"물을 마신다\",\"먹을 것을 먹는다\",\"잠을 잔다\",\"잠시 쉰다\",\"지닌 물자로 장비를 만든다\"]"
+    },
+    {
+      "test": "T12 사태 전·후 선택지",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T12b 수면 중 중단 사건 우선",
+      "name": "수면이 사태 시각에 중단되고 긴급 상황이 중심 장면",
+      "status": "PASS",
+      "detail": "{\"crisis\":\"sleep\",\"hhmm\":\"01:30\",\"started\":true}"
+    },
+    {
+      "test": "T12b 수면 중 중단 사건 우선",
+      "name": "필수 대응 선택지에 바로 접근 가능 (활성 3개 이상)",
+      "status": "PASS",
+      "detail": "4"
+    },
+    {
+      "test": "T12b 수면 중 중단 사건 우선",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T13 저장·불러오기 복원",
+      "name": "패널의 돌아가기 버튼이 실제로 돌아갈 탭 이름을 표시",
+      "status": "PASS",
+      "detail": "← 인벤토리 화면으로"
+    },
+    {
+      "test": "T13 저장·불러오기 복원",
+      "name": "새로고침 후 이어하기 가능",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T13 저장·불러오기 복원",
+      "name": "불러온 상태가 저장 직전과 동일 (전체 JSON 비교: 위치·날짜·장비·차량·전력·NPC 포함)",
+      "status": "PASS",
+      "detail": "103275 vs 103275"
+    },
+    {
+      "test": "T13 저장·불러오기 복원",
+      "name": "장착(손전등)·기기(공유기 꺼짐)·위치(편의점) 유지",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T13 저장·불러오기 복원",
+      "name": "장면·시계·HUD가 같은 상태로 다시 그려짐",
+      "status": "PASS",
+      "detail": "{\"ui0\":\"동네 편의점08:35\",\"ui1\":\"동네 편의점08:35\"}"
+    },
+    {
+      "test": "T13 저장·불러오기 복원",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T14 2.0.1 ↔ 3.0 저장 호환",
+      "name": "2.0.1에서 저장한 진행을 3.0이 그대로 불러옴",
+      "status": "PASS",
+      "detail": "103238 vs 103238"
+    },
+    {
+      "test": "T14 2.0.1 ↔ 3.0 저장 호환",
+      "name": "3.0 장면이 2.0.1의 위치를 표시",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T14 2.0.1 ↔ 3.0 저장 호환",
+      "name": "3.0에서 진행한 저장을 2.0.1이 그대로 불러옴",
+      "status": "PASS",
+      "detail": "103518 vs 103518"
+    },
+    {
+      "test": "T14 2.0.1 ↔ 3.0 저장 호환",
+      "name": "양쪽 페이지 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T15 v10 이전 저장 변환",
+      "name": "v10_save_post.json → 2.0 형식으로 변환되어 3.0 화면에 표시",
+      "status": "PASS",
+      "detail": "{\"enabled\":true}"
+    },
+    {
+      "test": "T15 v10 이전 저장 변환",
+      "name": "v10_save_post.json 모든 탭 렌더링 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T15 v10 이전 저장 변환",
+      "name": "v10_save_pre.json → 2.0 형식으로 변환되어 3.0 화면에 표시",
+      "status": "PASS",
+      "detail": "{\"enabled\":true}"
+    },
+    {
+      "test": "T15 v10 이전 저장 변환",
+      "name": "v10_save_pre.json 모든 탭 렌더링 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1440 모든 탭 가로 스크롤 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1440 상단 시계 글자 크기 (PC 34px · 모바일 ≥28px)",
+      "status": "PASS",
+      "detail": "34"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1440 오른쪽 HUD 고정(240~275px) + 본문 ≥650px",
+      "status": "PASS",
+      "detail": "{\"hudW\":264,\"mainW\":860,\"pos\":\"sticky\"}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1440 고정 HUD·메뉴가 본문을 덮지 않음",
+      "status": "PASS",
+      "detail": "{\"mainRight\":1124,\"hudLeft\":1152,\"railRight\":236,\"mainLeft\":264}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1440 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1920 모든 탭 가로 스크롤 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1920 상단 시계 글자 크기 (PC 34px · 모바일 ≥28px)",
+      "status": "PASS",
+      "detail": "34"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1920 오른쪽 HUD 고정(240~275px) + 본문 ≥650px",
+      "status": "PASS",
+      "detail": "{\"hudW\":264,\"mainW\":860,\"pos\":\"sticky\"}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1920 고정 HUD·메뉴가 본문을 덮지 않음",
+      "status": "PASS",
+      "detail": "{\"mainRight\":1364,\"hudLeft\":1452,\"railRight\":416,\"mainLeft\":504}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "pc_1920 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "tablet_768 모든 탭 가로 스크롤 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "tablet_768 상단 시계 글자 크기 (PC 34px · 모바일 ≥28px)",
+      "status": "PASS",
+      "detail": "28"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "tablet_768 하단 탭이 마지막 선택지를 가리지 않음",
+      "status": "PASS",
+      "detail": "{\"navTop\":959,\"lastBottom\":865.296875}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "tablet_768 버튼 높이 36px 이상 (주요 버튼 44px)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "tablet_768 압축 생존 상태 표시",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "tablet_768 생존 상태 서랍 열림",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "tablet_768 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_390 모든 탭 가로 스크롤 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_390 상단 시계 글자 크기 (PC 34px · 모바일 ≥28px)",
+      "status": "PASS",
+      "detail": "28"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_390 하단 탭이 마지막 선택지를 가리지 않음",
+      "status": "PASS",
+      "detail": "{\"navTop\":779,\"lastBottom\":638.59375}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_390 버튼 높이 36px 이상 (주요 버튼 44px)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_390 압축 생존 상태 표시",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_390 생존 상태 서랍 열림",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_390 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_360 모든 탭 가로 스크롤 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_360 상단 시계 글자 크기 (PC 34px · 모바일 ≥28px)",
+      "status": "PASS",
+      "detail": "28"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_360 하단 탭이 마지막 선택지를 가리지 않음",
+      "status": "PASS",
+      "detail": "{\"navTop\":675,\"lastBottom\":488.59375}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_360 버튼 높이 36px 이상 (주요 버튼 44px)",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_360 압축 생존 상태 표시",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_360 생존 상태 서랍 열림",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "mobile_360 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "큰 글자(20px)·24자 이름 · 360px 모든 탭 가로 넘침 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "큰 글자 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "200% 확대(720px) 가로 넘침 없음 · 하단 탭 사용",
+      "status": "PASS",
+      "detail": "{\"over\":0,\"nav\":true}"
+    },
+    {
+      "test": "T16 반응형·하단 탭·터치",
+      "name": "200% 확대 콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "aria-live polite/assertive 영역",
+      "status": "PASS",
+      "detail": "{\"polite\":\"polite\",\"assertive\":\"assertive\"}"
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "숫자 키 1로 첫 선택지 실행",
+      "status": "PASS",
+      "detail": "{\"m0\":0,\"m1\":25}"
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "행동 결과가 polite 영역에 안내",
+      "status": "PASS",
+      "detail": "아침을 챙긴다. 간단히 아침을 먹고 물을 한 잔 마셨다. 지금 08:25, 25분 경과."
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "Esc로 시트를 닫으면 연 버튼으로 초점 복귀",
+      "status": "PASS",
+      "detail": "settings"
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "탭 이동 시 새 화면 제목으로 초점 이동",
+      "status": "PASS",
+      "detail": "u3-page-title"
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "키보드 초점 표시가 보임 (focus-visible 외곽선)",
+      "status": "PASS",
+      "detail": "{\"tag\":\"SELECT\",\"matches\":true,\"outline\":\"solid 2px\"}"
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "prefers-reduced-motion에서 애니메이션 없음",
+      "status": "PASS",
+      "detail": "none"
+    },
+    {
+      "test": "T17 접근성·키보드",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T18 메인 이야기 조건·진행",
+      "name": "사무동의 이야기 단서 목록",
+      "status": "PASS",
+      "detail": "[\"발전기와 김태훈\",\"박지연의 귀가\",\"물류창고의 마지막 재고\"]"
+    },
+    {
+      "test": "T18 메인 이야기 조건·진행",
+      "name": "이야기 장면으로 전환",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T18 메인 이야기 조건·진행",
+      "name": "선택지에 알려진 조건 표시 (김태훈 동석 여부)",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 김태훈과(와) 이곳에서 만나야 합니다.\",\"cost\":\"35분\",\"sub\":\"\",\"reqs\":[\"u3-req is-missing|✕ 김태훈이(가) 이곳에 있음\"]}"
+    },
+    {
+      "test": "T18 메인 이야기 조건·진행",
+      "name": "결과는 미리 공개하지 않는다는 안내",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T18 메인 이야기 조건·진행",
+      "name": "선택이 엔진 이야기 진행(CH01 단계)에 기록",
+      "status": "PASS",
+      "detail": "{\"step\":1,\"facts\":{\"serviced\":false},\"history\":[{\"node\":\"CH01_S01\",\"choice\":\"CH01_S01_C02\",\"at\":73,\"location\":\"OFFICE\",\"summary\":\"필터 교체를 미뤘다. 비상시에는 매뉴얼부터 확인해야 한다.\"}],\"failures\":[]}"
+    },
+    {
+      "test": "T18 메인 이야기 조건·진행",
+      "name": "이야기 선택 후 평소 일과로 복귀 (근무 가능)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T18 메인 이야기 조건·진행",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T19 장착·해제·검색",
+      "name": "주 손 슬롯에 손전등 장착 표시",
+      "status": "PASS",
+      "detail": "주 손손전등장착 중"
+    },
+    {
+      "test": "T19 장착·해제·검색",
+      "name": "엔진 장착 상태와 일치",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T19 장착·해제·검색",
+      "name": "검색 필터가 목록을 즉시 거름",
+      "status": "PASS",
+      "detail": "[\"참치 통조림×2 · 0.5 kg식량\"]"
+    },
+    {
+      "test": "T19 장착·해제·검색",
+      "name": "상태 필터 \"장착 중\"",
+      "status": "PASS",
+      "detail": "[\"손전등×1 · 0.3 kg전자·연료 · 착용 가능장착 중\"]"
+    },
+    {
+      "test": "T19 장착·해제·검색",
+      "name": "장착 해제",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T19 장착·해제·검색",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "일상 사건 선택이 엔진 기록에 남음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "조우 장면이 최우선으로 표시 (알려진 위험 3칸)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "이미 살핀 뒤에는 같은 선택 비활성 + 사유",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 이미 살펴봤습니다.\",\"cost\":\"›\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "전투 장면: 알려진 위험(상대 수·거리·무기·체력)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "HUD 전투 상황 카드",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "도주 시도 반복 후 전투 종료 또는 사망 처리",
+      "status": "PASS",
+      "detail": "2"
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "야간 사건 장면",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "야간 사건 대응 후 해제",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "건물 조사 시트: 조사 행동 실행",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "구역 시트: 구역 진입",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "사람 시트 열림 (대화·연락 선택지)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "제작 시트: 재료 조건 표시",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T21 조우·전투·야간·시트",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "평시 인터넷 뉴스 확인 가능",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":false,\"reason\":\"\",\"cost\":\"8분\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "받은 소식 목록에 같은 기사가 두 번 나오지 않음",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "기사를 읽어도 목록이 늘거나 중복되지 않음",
+      "status": "PASS",
+      "detail": "{\"before\":3,\"after\":3}"
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "통신 두절: 인터넷 확인 불가 + 엔진 사유",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 현재 위치의 인터넷이 끊겼다. 국내 기사·지역 커뮤니티를 새로 받을 수 없다.\",\"cost\":\"8분\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "채널 표시: 인터넷·통화 끊김 이유",
+      "status": "PASS",
+      "detail": "[\"u3-channel is-off|인터넷지역 인터넷 불통\",\"u3-channel is-on|TV수신 가능\",\"u3-channel is-off|통화이동통신 불통\",\"u3-channel is-off|재난문자수신 불가\",\"u3-channel is-on|라디오수신 가능\",\"u3-channel is-off|위성단말 미설치\"]"
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "라디오는 자택 라디오(보관함)와 배터리가 있어 수신 가능",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":false,\"reason\":\"\",\"cost\":\"12분\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "위성 인터넷은 단말 미설치로 불가 + 사유",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"disabled\":true,\"reason\":\"불가 · 위성 단말이 설치·전원 공급된 거점에서만 가능하다.\",\"cost\":\"14분\",\"sub\":\"\",\"reqs\":[]}"
+    },
+    {
+      "test": "T22 통신 두절과 매체 조건",
+      "name": "콘솔 오류 없음",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "T20 장기 자동 플레이",
+      "name": "office/walk (PC): 544단계 · DAY 31 도달 · 사태 DAY 2 · 사망 0",
+      "status": "PASS",
+      "detail": "{\"bad\":[],\"errors\":[]}"
+    },
+    {
+      "test": "T20 장기 자동 플레이",
+      "name": "medical/ev (모바일): 500단계 · DAY 31 도달 · 사태 DAY 9 · 사망 0",
+      "status": "PASS",
+      "detail": "{\"bad\":[],\"errors\":[]}"
+    },
+    {
+      "test": "T20 장기 자동 플레이",
+      "name": "retail/bike (PC): 512단계 · DAY 31 도달 · 사태 DAY 1 · 사망 0",
+      "status": "PASS",
+      "detail": "{\"bad\":[],\"errors\":[]}"
+    },
+    {
+      "test": "T20 장기 자동 플레이",
+      "name": "mechanic/ice (모바일): 518단계 · DAY 31 도달 · 사태 DAY 5 · 사망 0",
+      "status": "PASS",
+      "detail": "{\"bad\":[],\"errors\":[]}"
+    }
+  ]
+}
